@@ -703,3 +703,7 @@ body{background:#f1f1f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
  .pdp-recs .cardbutton{transition:transform .14s ease,background-color .14s ease}
  .pdp-recs .cardbutton:active{transform:scale(.94);background-color:#424242}
 }
+
+.pdp-recs-track.swipe-enabled{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+.pdp-recs-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
+.pdp-recs-track img{-webkit-user-drag:none}

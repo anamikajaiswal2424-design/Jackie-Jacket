@@ -362,6 +362,53 @@ async function loadProductActivity(handle){
 
 // Render original Shopify formatting while stripping scripts, attributes, links and dangerous tags.
 function safeShopifyHtml(raw){const root=document.createElement('template');root.innerHTML=String(raw||'');const tags=new Set(['P','DIV','SPAN','H2','H3','H4','H5','UL','OL','LI','B','STRONG','EM','I','BR','HR','SMALL','BLOCKQUOTE','TABLE','THEAD','TBODY','TR','TH','TD']);const blocked=new Set(['SCRIPT','STYLE','SVG','MATH','IFRAME','OBJECT','EMBED','FORM','BUTTON','INPUT','TEMPLATE','NOSCRIPT']);function clean(node){if(node.nodeType===3)return esc(node.textContent);if(node.nodeType!==1||blocked.has(node.nodeName))return '';const inside=[...node.childNodes].map(clean).join('');if(!tags.has(node.nodeName))return inside;const tag=node.nodeName.toLowerCase();return tag==='br'||tag==='hr'?'<'+tag+'>':'<'+tag+'>'+inside+'</'+tag+'>'}return [...root.content.childNodes].map(clean).join('')}
+function enableRecommendationSwipe(){
+ const track=document.getElementById('recs-track');
+ if(!track||!window.PointerEvent)return;
+ let gesture=null, suppressClick=false;
+ track.classList.add('swipe-enabled');
+ track.addEventListener('pointerdown',event=>{
+   if(!event.isPrimary||event.button!==0)return;
+   suppressClick=false;
+   gesture={id:event.pointerId,x:event.clientX,y:event.clientY,start:track.scrollLeft,dragging:false};
+ });
+ track.addEventListener('dragstart',event=>event.preventDefault());
+ track.addEventListener('pointermove',event=>{
+   if(!gesture||gesture.id!==event.pointerId)return;
+   const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+   if(!gesture.dragging){
+     if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+     if(Math.abs(dy)>Math.abs(dx)){gesture=null;return}
+     gesture.dragging=true;
+     track.setPointerCapture(event.pointerId);
+     track.classList.add('is-dragging');
+   }
+   track.scrollLeft=gesture.start-dx;
+ });
+ function finish(event){
+   if(!gesture||event.pointerId!==gesture.id)return;
+   const {dragging,start}=gesture;
+   gesture=null;
+   if(!dragging)return;
+   suppressClick=true;
+   const distance=track.scrollLeft-start;
+   const step=track.children.length>1?track.children[1].offsetLeft-track.children[0].offsetLeft:track.clientWidth;
+   let index=Math.round(track.scrollLeft/step);
+   if(event.type==='pointerup'&&Math.abs(distance)>24){
+     const first=Math.round(start/step);
+     index=distance>0?Math.max(index,first+1):Math.min(index,first-1);
+   }
+   track.classList.remove('is-dragging');
+   track.scrollTo({left:index*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ track.addEventListener('pointerup',finish);
+ track.addEventListener('pointercancel',finish);
+ track.addEventListener('lostpointercapture',finish);
+ track.addEventListener('pointerleave',()=>{if(gesture&&!gesture.dragging)gesture=null});
+ track.addEventListener('click',event=>{
+   if(suppressClick&&event.detail){event.preventDefault();event.stopPropagation();suppressClick=false}
+ },true);
+}
 function recommendationSlider(p){
  const others=products.filter(item=>item.handle!==p.handle);
  const items=others.filter(item=>item.category===p.category)
@@ -466,7 +513,7 @@ if(path==='/address'&&cart().length)return '<div class="sticky"><div class="acti
 if(path==='/summary'&&cart().length&&address().name)return '<div class="sticky"><div class="actions"><a data-link href="/address" class="secondary">Back</a><a data-link href="/payment" class="mainaction">Proceed to Pay</a></div></div>';
 if(path==='/payment'&&cart().length&&address().name)return '<div class="sticky"><div class="actions"><a data-link href="/summary" class="secondary">Back</a><button data-proceedpay class="mainaction" '+(!payment?'disabled':'')+'>Pay Now</button></div></div>';
 return ''}
-function render(){const path=pathNow(),collectionSlug=path.startsWith('/collections/')?path.slice(13):'';cartCount();document.getElementById('navHome').classList.toggle('sel',path==='/');document.getElementById('navCart').classList.toggle('sel',path==='/cart');document.title=path==='/'?'Jackie Jacket Clothing':collectionDetails[collectionSlug]?collectionDetails[collectionSlug].title+' | Jackie Jacket':path.slice(1)+' | Jackie Jacket';if(path==='/')app.innerHTML=home();else if(collectionSlug)app.innerHTML=loading?'<div class="load">Loading category…</div>':collectionPage(collectionSlug);else if(path.startsWith('/product/'))app.innerHTML=loading?'<div class="load">Loading product…</div>':detail(product(path.slice(9)));else if(path==='/cart')app.innerHTML=cartPage();else if(path==='/address')app.innerHTML=addrPage();else if(path==='/summary')app.innerHTML=summaryPage();else if(path==='/payment')app.innerHTML=paymentPage();else if(['/PaymentConfirmation','/thank-you'].includes(path))app.innerHTML=paymentConfirmationPage();else if(PAGES[path.slice(1)])app.innerHTML=infoPage(path.slice(1));else app.innerHTML='<div class="page"><h1>Page not found</h1><a data-link href="/" class="primary">Go Home</a></div>';stick.innerHTML=stickyMarkup(path);const on=!!stick.innerHTML;shell.classList.toggle('with-sticky',on);document.body.classList.toggle('has-sticky',on);dialog.innerHTML='';if(path==='/payment'){queueMicrotask(mountPayment);queueMicrotask(paintPayment)}if(['/PaymentConfirmation','/thank-you'].includes(path))queueMicrotask(verifyThankYou);if(path.startsWith('/product/')&&!loading)queueMicrotask(paintDealClock) }
+function render(){const path=pathNow(),collectionSlug=path.startsWith('/collections/')?path.slice(13):'';cartCount();document.getElementById('navHome').classList.toggle('sel',path==='/');document.getElementById('navCart').classList.toggle('sel',path==='/cart');document.title=path==='/'?'Jackie Jacket Clothing':collectionDetails[collectionSlug]?collectionDetails[collectionSlug].title+' | Jackie Jacket':path.slice(1)+' | Jackie Jacket';if(path==='/')app.innerHTML=home();else if(collectionSlug)app.innerHTML=loading?'<div class="load">Loading category…</div>':collectionPage(collectionSlug);else if(path.startsWith('/product/'))app.innerHTML=loading?'<div class="load">Loading product…</div>':detail(product(path.slice(9)));else if(path==='/cart')app.innerHTML=cartPage();else if(path==='/address')app.innerHTML=addrPage();else if(path==='/summary')app.innerHTML=summaryPage();else if(path==='/payment')app.innerHTML=paymentPage();else if(['/PaymentConfirmation','/thank-you'].includes(path))app.innerHTML=paymentConfirmationPage();else if(PAGES[path.slice(1)])app.innerHTML=infoPage(path.slice(1));else app.innerHTML='<div class="page"><h1>Page not found</h1><a data-link href="/" class="primary">Go Home</a></div>';stick.innerHTML=stickyMarkup(path);const on=!!stick.innerHTML;shell.classList.toggle('with-sticky',on);document.body.classList.toggle('has-sticky',on);dialog.innerHTML='';if(path==='/payment'){queueMicrotask(mountPayment);queueMicrotask(paintPayment)}if(['/PaymentConfirmation','/thank-you'].includes(path))queueMicrotask(verifyThankYou);if(path.startsWith('/product/')&&!loading){enableRecommendationSwipe();queueMicrotask(paintDealClock)} }
 function go(path){if(pathNow()==='/payment'&&path!=='/payment')stopPolling();closeSiteMenu(false);closeCartDrawer(false);selectedColor='';selectedSize='';selectedQty=1;imageIndex=0;lastAdded='';history.pushState({},'',path);scrollTo(0,0);render()}
 function refreshKnownCartItems(){const current=cart();let changed=false;for(const item of current){const p=product(item.handle);if(!p)continue;let v=variantFor(p,item.color,item.size);if(!v&&item.size)v=(p.variants||[]).find(x=>x.available!==false&&x.size===item.size);if(!v)continue;const key=p.handle+'::'+v.color+'::'+v.size;if(item.key!==key||item.color!==v.color||item.price!==Number(v.price)||item.image!==(v.image||p.image)){Object.assign(item,{key,color:v.color,size:v.size,title:p.title,image:v.image||p.image,price:Number(v.price),compareAtPrice:Number(v.compareAtPrice||0)});changed=true}}if(changed)saveCart(current)}
 async function fetchProducts(){loading=true;render();try{const r=await fetch('/api/products');const j=await r.json();if(!r.ok||!Array.isArray(j.products))throw Error(j.error||'Catalog unavailable');products=j.products.filter(x=>x?.handle&&x.title);genZCollection=j.genZCollection||null;refreshKnownCartItems();catalogError=''}catch(e){catalogError=e.message;products=[];genZCollection=null}loading=false;render();if(pathNow()==='/'&&location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'})}
