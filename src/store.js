@@ -195,11 +195,11 @@ function homeCollections(){
 }
 
 function categorySection({items,meta}){
-  const shown=items.slice(0,4);
+  const shown=items.slice(0,8);
   const id='collection-'+esc(meta.category);
   const gridId=id+'-products';
   const collectionPath='/collections/'+encodeURIComponent(meta.category);
-  const viewAll=items.length>4
+  const viewAll=items.length>shown.length
     ? '<a class="view-all" data-link href="'+collectionPath+'" aria-label="View all '+esc(meta.categoryTitle)+' products"><span>VIEW ALL PRODUCTS</span><span class="view-all-arrow" aria-hidden="true">→</span></a>'
     : '';
   return '<section class="category-section" id="'+id+'"><div class="secthead store-section-heading"><span aria-hidden="true"></span><a class="category-title-link" data-link href="'+collectionPath+'"><h2>'+esc(meta.categoryTitle)+'</h2></a><span aria-hidden="true"></span></div><div class="grid" id="'+gridId+'">'+shown.map(card).join('')+'</div>'+viewAll+'</section>';
