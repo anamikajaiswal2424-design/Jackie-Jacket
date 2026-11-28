@@ -146,6 +146,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-landscape-jacquard-padded-jacket-men-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 285,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-landscape-jacquard-padded-jacket-men-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 285,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -299,6 +321,28 @@ export default [
         "sku": "",
         "color": "Snake Print",
         "size": "6XL",
+        "price": 289,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-animal-print-casual-winter-jacket-Snake%20Print-7XL",
+        "sku": "",
+        "color": "Snake Print",
+        "size": "7XL",
+        "price": 289,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-animal-print-casual-winter-jacket-Snake%20Print-8XL",
+        "sku": "",
+        "color": "Snake Print",
+        "size": "8XL",
         "price": 289,
         "compare_at_price": 2299,
         "available": true,
@@ -462,6 +506,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-relaxed-fit-printed-winter-jacket-Mustard%20Yellow-7XL",
+        "sku": "",
+        "color": "Mustard Yellow",
+        "size": "7XL",
+        "price": 299,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-relaxed-fit-printed-winter-jacket-Mustard%20Yellow-8XL",
+        "sku": "",
+        "color": "Mustard Yellow",
+        "size": "8XL",
+        "price": 299,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -609,6 +675,28 @@ export default [
         "sku": "",
         "color": "Multicolour",
         "size": "6XL",
+        "price": 319,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-jacquard-printed-padded-jacket-Multicolour-7XL",
+        "sku": "",
+        "color": "Multicolour",
+        "size": "7XL",
+        "price": 319,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-jacquard-printed-padded-jacket-Multicolour-8XL",
+        "sku": "",
+        "color": "Multicolour",
+        "size": "8XL",
         "price": 319,
         "compare_at_price": 2299,
         "available": true,
@@ -772,6 +860,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-embroidered-padded-denim-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 329,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-embroidered-padded-denim-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 329,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -919,6 +1029,28 @@ export default [
         "sku": "",
         "color": "Cream / Off-White",
         "size": "6XL",
+        "price": 349,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-luxury-paisley-design-relaxed-fit-jacket-Cream%20%2F%20Off-White-7XL",
+        "sku": "",
+        "color": "Cream / Off-White",
+        "size": "7XL",
+        "price": 349,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-luxury-paisley-design-relaxed-fit-jacket-Cream%20%2F%20Off-White-8XL",
+        "sku": "",
+        "color": "Cream / Off-White",
+        "size": "8XL",
         "price": 349,
         "compare_at_price": 2299,
         "available": true,
@@ -1074,6 +1206,28 @@ export default [
         "sku": "",
         "color": "Brown",
         "size": "6XL",
+        "price": 299,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-fashion-patchwork-bomber-jacket-for-men-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 299,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-fashion-patchwork-bomber-jacket-for-men-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
         "price": 299,
         "compare_at_price": 2299,
         "available": true,
@@ -1237,6 +1391,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-contrast-check-mens-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 229,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-contrast-check-mens-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
+        "price": 229,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -1384,6 +1560,28 @@ export default [
         "sku": "",
         "color": "Green / Cream",
         "size": "6XL",
+        "price": 249,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-modern-colour-block-fashion-jacket-Green%20%2F%20Cream-7XL",
+        "sku": "",
+        "color": "Green / Cream",
+        "size": "7XL",
+        "price": 249,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-modern-colour-block-fashion-jacket-Green%20%2F%20Cream-8XL",
+        "sku": "",
+        "color": "Green / Cream",
+        "size": "8XL",
         "price": 249,
         "compare_at_price": 2299,
         "available": true,
@@ -1539,6 +1737,28 @@ export default [
         "sku": "",
         "color": "Beige / Off-White",
         "size": "6XL",
+        "price": 279,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-fashionable-contrast-puffer-jacket-Beige%20%2F%20Off-White-7XL",
+        "sku": "",
+        "color": "Beige / Off-White",
+        "size": "7XL",
+        "price": 279,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-fashionable-contrast-puffer-jacket-Beige%20%2F%20Off-White-8XL",
+        "sku": "",
+        "color": "Beige / Off-White",
+        "size": "8XL",
         "price": 279,
         "compare_at_price": 2299,
         "available": true,
@@ -1705,6 +1925,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-designer-colour-block-winter-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 259,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-designer-colour-block-winter-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
+        "price": 259,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -1860,6 +2102,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-premium-water-repellent-contrast-technical-jacket-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 329,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-premium-water-repellent-contrast-technical-jacket-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 329,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -2010,6 +2274,28 @@ export default [
         "sku": "",
         "color": "Brown",
         "size": "6XL",
+        "price": 319,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-fashion-check-design-winter-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 319,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-fashion-check-design-winter-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
         "price": 319,
         "compare_at_price": 2299,
         "available": true,
@@ -2173,6 +2459,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-luxury-combined-texture-winter-cardigan-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 279,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-luxury-combined-texture-winter-cardigan-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
+        "price": 279,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -2331,6 +2639,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-premium-padded-denim-hoodie-jacket-Blue-7XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "7XL",
+        "price": 339,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-premium-padded-denim-hoodie-jacket-Blue-8XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "8XL",
+        "price": 339,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -2478,6 +2808,28 @@ export default [
         "sku": "",
         "color": "Cream / Beige / Khaki",
         "size": "6XL",
+        "price": 299,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-faux-leather-winter-jacket-Cream%20%2F%20Beige%20%2F%20Khaki-7XL",
+        "sku": "",
+        "color": "Cream / Beige / Khaki",
+        "size": "7XL",
+        "price": 299,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-faux-leather-winter-jacket-Cream%20%2F%20Beige%20%2F%20Khaki-8XL",
+        "sku": "",
+        "color": "Cream / Beige / Khaki",
+        "size": "8XL",
         "price": 299,
         "compare_at_price": 2299,
         "available": true,
@@ -2638,6 +2990,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-classic-textured-everyday-jacket-Khaki-7XL",
+        "sku": "",
+        "color": "Khaki",
+        "size": "7XL",
+        "price": 309,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-classic-textured-everyday-jacket-Khaki-8XL",
+        "sku": "",
+        "color": "Khaki",
+        "size": "8XL",
+        "price": 309,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -2788,6 +3162,28 @@ export default [
         "sku": "",
         "color": "Off White",
         "size": "6XL",
+        "price": 359,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-faux-suede-winter-bomber-jacket-Off%20White-7XL",
+        "sku": "",
+        "color": "Off White",
+        "size": "7XL",
+        "price": 359,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-faux-suede-winter-bomber-jacket-Off%20White-8XL",
+        "sku": "",
+        "color": "Off White",
+        "size": "8XL",
         "price": 359,
         "compare_at_price": 2299,
         "available": true,
@@ -2948,6 +3344,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-faux-suede-winter-jacket-Khaki-7XL",
+        "sku": "",
+        "color": "Khaki",
+        "size": "7XL",
+        "price": 289,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-trendy-faux-suede-winter-jacket-Khaki-8XL",
+        "sku": "",
+        "color": "Khaki",
+        "size": "8XL",
+        "price": 289,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -3095,6 +3513,28 @@ export default [
         "sku": "",
         "color": "Cream",
         "size": "6XL",
+        "price": 369,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-luxury-knot-frog-closure-winter-jacket-Cream-7XL",
+        "sku": "",
+        "color": "Cream",
+        "size": "7XL",
+        "price": 369,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-luxury-knot-frog-closure-winter-jacket-Cream-8XL",
+        "sku": "",
+        "color": "Cream",
+        "size": "8XL",
         "price": 369,
         "compare_at_price": 2299,
         "available": true,
@@ -3255,6 +3695,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-patch-detail-casual-bomber-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 269,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-patch-detail-casual-bomber-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 269,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -3405,6 +3867,28 @@ export default [
         "sku": "",
         "color": "Brown",
         "size": "6XL",
+        "price": 289,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-double-faced-winter-wear-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 289,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-stylish-double-faced-winter-wear-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
         "price": 289,
         "compare_at_price": 2299,
         "available": true,
@@ -3562,6 +4046,28 @@ export default [
         "available": true,
         "inventory_quantity": null,
         "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-classic-suede-leather-casual-jacket-Brown%20%2F%20Tan-7XL",
+        "sku": "",
+        "color": "Brown / Tan",
+        "size": "7XL",
+        "price": 309,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-classic-suede-leather-casual-jacket-Brown%20%2F%20Tan-8XL",
+        "sku": "",
+        "color": "Brown / Tan",
+        "size": "8XL",
+        "price": 309,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
       }
     ],
     "collection": {
@@ -3712,6 +4218,28 @@ export default [
         "sku": "",
         "color": "Navy Blue",
         "size": "6XL",
+        "price": 279,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-modern-contrast-panel-bomber-jacket-Navy%20Blue-7XL",
+        "sku": "",
+        "color": "Navy Blue",
+        "size": "7XL",
+        "price": 279,
+        "compare_at_price": 2299,
+        "available": true,
+        "inventory_quantity": null,
+        "image": ""
+      },
+      {
+        "id": "jj-house-of-jackets-modern-contrast-panel-bomber-jacket-Navy%20Blue-8XL",
+        "sku": "",
+        "color": "Navy Blue",
+        "size": "8XL",
         "price": 279,
         "compare_at_price": 2299,
         "available": true,
@@ -4043,6 +4571,105 @@ export default [
         "compare_at_price": 1490,
         "available": true,
         "inventory_quantity": 1000,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-Gray-XS",
+        "sku": "",
+        "color": "Gray",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_dfd93f84-82e4-4118-a65d-54228a57885b.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-Gray-7XL",
+        "sku": "",
+        "color": "Gray",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_dfd93f84-82e4-4118-a65d-54228a57885b.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-Gray-8XL",
+        "sku": "",
+        "color": "Gray",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_dfd93f84-82e4-4118-a65d-54228a57885b.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-White-XS",
+        "sku": "",
+        "color": "White",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-White-7XL",
+        "sku": "",
+        "color": "White",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.jpg?v=1794328789"
+      },
+      {
+        "id": "jj-alpine-classic-quilted-hoodie-White-8XL",
+        "sku": "",
+        "color": "White",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.jpg?v=1794328789"
       }
     ],
@@ -4578,6 +5205,171 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Brown-XS",
+        "sku": "",
+        "color": "Brown",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Blue-XS",
+        "sku": "",
+        "color": "Blue",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.png?v=1794328799"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Blue-7XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.png?v=1794328799"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Blue-8XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.png?v=1794328799"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P14.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P14.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P14.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-White-XS",
+        "sku": "",
+        "color": "White",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-White-7XL",
+        "sku": "",
+        "color": "White",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.png?v=1794328798"
+      },
+      {
+        "id": "jj-armand-classic-jacket-White-8XL",
+        "sku": "",
+        "color": "White",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1230,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.png?v=1794328798"
       }
     ],
     "collection": {
@@ -4913,6 +5705,105 @@ export default [
         "compare_at_price": 1498,
         "available": true,
         "inventory_quantity": 1000,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_4d4b2322-8c4e-4756-8d71-af9bab60a8c4.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_7b983cac-73c2-4dc6-8254-76a47901485c.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_7b983cac-73c2-4dc6-8254-76a47901485c.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_7b983cac-73c2-4dc6-8254-76a47901485c.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Navy-XS",
+        "sku": "",
+        "color": "Navy",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_71e54ac9-5ad0-4a80-8be7-d0b24fccad26.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Navy-7XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_71e54ac9-5ad0-4a80-8be7-d0b24fccad26.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Navy-8XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_71e54ac9-5ad0-4a80-8be7-d0b24fccad26.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_4d4b2322-8c4e-4756-8d71-af9bab60a8c4.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_4d4b2322-8c4e-4756-8d71-af9bab60a8c4.png?v=1794328794"
+      },
+      {
+        "id": "jj-ashwick-classic-quilted-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1498,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_4d4b2322-8c4e-4756-8d71-af9bab60a8c4.png?v=1794328794"
       }
     ],
@@ -5250,6 +6141,105 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.jpg?v=1794328795"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Navy-XS",
+        "sku": "",
+        "color": "Navy",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2eb773bd-c7a5-43d2-befe-9e9a57b5b0a1.jpg?v=1794328795"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Navy-7XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2eb773bd-c7a5-43d2-befe-9e9a57b5b0a1.jpg?v=1794328795"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Navy-8XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2eb773bd-c7a5-43d2-befe-9e9a57b5b0a1.jpg?v=1794328795"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_2fc4314e-62bc-4cba-8639-b197f23e46d2.jpg?v=1794328796"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_2fc4314e-62bc-4cba-8639-b197f23e46d2.jpg?v=1794328796"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_2fc4314e-62bc-4cba-8639-b197f23e46d2.jpg?v=1794328796"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.jpg?v=1794328795"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.jpg?v=1794328795"
+      },
+      {
+        "id": "jj-cameron-classic-down-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15.jpg?v=1794328795"
       }
     ],
     "collection": {
@@ -5579,6 +6569,105 @@ export default [
         "compare_at_price": 1240,
         "available": true,
         "inventory_quantity": 1000,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Beige-XS",
+        "sku": "",
+        "color": "Beige",
+        "size": "XS",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Blue-XS",
+        "sku": "",
+        "color": "Blue",
+        "size": "XS",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Blue-7XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "7XL",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.jpg?v=1794328799"
+      },
+      {
+        "id": "jj-dallas-classic-jacket-Blue-8XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "8XL",
+        "price": 224,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13.jpg?v=1794328799"
       }
     ],
@@ -5916,6 +7005,105 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_b4dd45f9-392b-493b-aa1f-cb07949d4af3.png?v=1794328787"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Navy-XS",
+        "sku": "",
+        "color": "Navy",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_22619c16-45fe-4333-9dca-d0070e7ad45a.jpg?v=1794328788"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Navy-7XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_22619c16-45fe-4333-9dca-d0070e7ad45a.jpg?v=1794328788"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Navy-8XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_22619c16-45fe-4333-9dca-d0070e7ad45a.jpg?v=1794328788"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P16_fbc1d4a8-ea25-4459-af9c-e15ebbcd2020.png?v=1794328788"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P16_fbc1d4a8-ea25-4459-af9c-e15ebbcd2020.png?v=1794328788"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P16_fbc1d4a8-ea25-4459-af9c-e15ebbcd2020.png?v=1794328788"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_b4dd45f9-392b-493b-aa1f-cb07949d4af3.png?v=1794328787"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_b4dd45f9-392b-493b-aa1f-cb07949d4af3.png?v=1794328787"
+      },
+      {
+        "id": "jj-eclipse-classic-corduroy-hoodie-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 298,
+        "compare_at_price": 1490,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P15_b4dd45f9-392b-493b-aa1f-cb07949d4af3.png?v=1794328787"
       }
     ],
     "collection": {
@@ -6242,6 +7430,105 @@ export default [
         "compare_at_price": 1470,
         "available": true,
         "inventory_quantity": 1000,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_f504478f-c03b-4269-9ae6-b22ba478356f.png?v=1794328792"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Beige-XS",
+        "sku": "",
+        "color": "Beige",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_f47595ea-4bbe-4c1c-80bf-4b0f7984bd68.png?v=1794328791"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_f47595ea-4bbe-4c1c-80bf-4b0f7984bd68.png?v=1794328791"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_f47595ea-4bbe-4c1c-80bf-4b0f7984bd68.png?v=1794328791"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Navy-XS",
+        "sku": "",
+        "color": "Navy",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_f7e18801-72f5-48ae-b2f4-caadeb155be3.png?v=1794328792"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Navy-7XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_f7e18801-72f5-48ae-b2f4-caadeb155be3.png?v=1794328792"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Navy-8XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_f7e18801-72f5-48ae-b2f4-caadeb155be3.png?v=1794328792"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_f504478f-c03b-4269-9ae6-b22ba478356f.png?v=1794328792"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_f504478f-c03b-4269-9ae6-b22ba478356f.png?v=1794328792"
+      },
+      {
+        "id": "jj-halifax-classic-fleece-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1470,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_f504478f-c03b-4269-9ae6-b22ba478356f.png?v=1794328792"
       }
     ],
@@ -6570,6 +7857,105 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_7a9ea9c8-5a4e-42b9-a5dc-dcffad36f1c0.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Brown-XS",
+        "sku": "",
+        "color": "Brown",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_a0d0f3e3-1e9c-4377-a7f3-12de1d18b9a9.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_a0d0f3e3-1e9c-4377-a7f3-12de1d18b9a9.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_a0d0f3e3-1e9c-4377-a7f3-12de1d18b9a9.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_1996ddb4-3052-4acf-8875-443729d257ff.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_1996ddb4-3052-4acf-8875-443729d257ff.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_1996ddb4-3052-4acf-8875-443729d257ff.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Navy-XS",
+        "sku": "",
+        "color": "Navy",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_7a9ea9c8-5a4e-42b9-a5dc-dcffad36f1c0.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Navy-7XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_7a9ea9c8-5a4e-42b9-a5dc-dcffad36f1c0.png?v=1794328795"
+      },
+      {
+        "id": "jj-halston-classic-down-jacket-Navy-8XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1240,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_7a9ea9c8-5a4e-42b9-a5dc-dcffad36f1c0.png?v=1794328795"
       }
     ],
     "collection": {
@@ -6896,6 +8282,105 @@ export default [
         "compare_at_price": 1340,
         "available": true,
         "inventory_quantity": 1000,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_52d25793-d9ad-4990-84ab-39d80102fb41.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Blue-XS",
+        "sku": "",
+        "color": "Blue",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_8e20fc5c-af44-43b9-88eb-3fc5317a8a91.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Blue-7XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_8e20fc5c-af44-43b9-88eb-3fc5317a8a91.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Blue-8XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_8e20fc5c-af44-43b9-88eb-3fc5317a8a91.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_2f0edf57-1431-4de1-8e46-16937c9700f0.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_2f0edf57-1431-4de1-8e46-16937c9700f0.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_2f0edf57-1431-4de1-8e46-16937c9700f0.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Brown-XS",
+        "sku": "",
+        "color": "Brown",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_52d25793-d9ad-4990-84ab-39d80102fb41.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Brown-7XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_52d25793-d9ad-4990-84ab-39d80102fb41.png?v=1794328790"
+      },
+      {
+        "id": "jj-hudson-classic-denim-jacket-Brown-8XL",
+        "sku": "",
+        "color": "Brown",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_52d25793-d9ad-4990-84ab-39d80102fb41.png?v=1794328790"
       }
     ],
@@ -7224,6 +8709,105 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_c606f913-0aa4-4e56-a031-dac61fc5a4c7.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Beige-XS",
+        "sku": "",
+        "color": "Beige",
+        "size": "XS",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_ce49f12b-3889-40dc-97fa-4c9cc418b2e5.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_ce49f12b-3889-40dc-97fa-4c9cc418b2e5.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_ce49f12b-3889-40dc-97fa-4c9cc418b2e5.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_989d33b2-323e-43c7-af45-baae20caf17f.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_989d33b2-323e-43c7-af45-baae20caf17f.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_989d33b2-323e-43c7-af45-baae20caf17f.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Gray-XS",
+        "sku": "",
+        "color": "Gray",
+        "size": "XS",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_c606f913-0aa4-4e56-a031-dac61fc5a4c7.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Gray-7XL",
+        "sku": "",
+        "color": "Gray",
+        "size": "7XL",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_c606f913-0aa4-4e56-a031-dac61fc5a4c7.png?v=1794328787"
+      },
+      {
+        "id": "jj-huxley-classic-fleece-jacket-Gray-8XL",
+        "sku": "",
+        "color": "Gray",
+        "size": "8XL",
+        "price": 378,
+        "compare_at_price": 1780,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_c606f913-0aa4-4e56-a031-dac61fc5a4c7.png?v=1794328787"
       }
     ],
     "collection": {
@@ -7551,6 +9135,105 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_741ef1e9-e756-437b-abc0-5dcaef379f51.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_30d3085a-57f7-45c2-9272-5e1935ce3be1.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_30d3085a-57f7-45c2-9272-5e1935ce3be1.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_30d3085a-57f7-45c2-9272-5e1935ce3be1.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_cfbed1cc-3d0d-4a40-8cad-6c777ba905cf.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_cfbed1cc-3d0d-4a40-8cad-6c777ba905cf.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_cfbed1cc-3d0d-4a40-8cad-6c777ba905cf.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Beige-XS",
+        "sku": "",
+        "color": "Beige",
+        "size": "XS",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_741ef1e9-e756-437b-abc0-5dcaef379f51.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_741ef1e9-e756-437b-abc0-5dcaef379f51.png?v=1794328786"
+      },
+      {
+        "id": "jj-kingswell-classic-shearling-jacket-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 348,
+        "compare_at_price": 1640,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_741ef1e9-e756-437b-abc0-5dcaef379f51.png?v=1794328786"
       }
     ],
     "collection": {
@@ -7877,6 +9560,105 @@ export default [
         "compare_at_price": 1480,
         "available": true,
         "inventory_quantity": 1000,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_2a64aa01-97e6-471e-8e43-b38938fb6192.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Beige-XS",
+        "sku": "",
+        "color": "Beige",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_37ba174e-e232-4750-a342-bedc1a2e642a.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_37ba174e-e232-4750-a342-bedc1a2e642a.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_37ba174e-e232-4750-a342-bedc1a2e642a.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Blue-XS",
+        "sku": "",
+        "color": "Blue",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_ba070cc9-779d-4ed1-bcca-4ee6c25f4837.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Blue-7XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_ba070cc9-779d-4ed1-bcca-4ee6c25f4837.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Blue-8XL",
+        "sku": "",
+        "color": "Blue",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2_ba070cc9-779d-4ed1-bcca-4ee6c25f4837.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Gray-XS",
+        "sku": "",
+        "color": "Gray",
+        "size": "XS",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_2a64aa01-97e6-471e-8e43-b38938fb6192.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Gray-7XL",
+        "sku": "",
+        "color": "Gray",
+        "size": "7XL",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_2a64aa01-97e6-471e-8e43-b38938fb6192.jpg?v=1794328784"
+      },
+      {
+        "id": "jj-marseille-classic-wool-cardigan-Gray-8XL",
+        "sku": "",
+        "color": "Gray",
+        "size": "8XL",
+        "price": 268,
+        "compare_at_price": 1480,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1_2a64aa01-97e6-471e-8e43-b38938fb6192.jpg?v=1794328784"
       }
     ],
@@ -8307,6 +10089,138 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_3.png?v=1794328793"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Green-XS",
+        "sku": "",
+        "color": "Green",
+        "size": "XS",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2.png?v=1794328792"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2.png?v=1794328792"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_2.png?v=1794328792"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_17c49187-1151-41f8-940a-b7cf121a8e0c.png?v=1794328793"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_17c49187-1151-41f8-940a-b7cf121a8e0c.png?v=1794328793"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_17c49187-1151-41f8-940a-b7cf121a8e0c.png?v=1794328793"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-White-XS",
+        "sku": "",
+        "color": "White",
+        "size": "XS",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.png?v=1794328792"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-White-7XL",
+        "sku": "",
+        "color": "White",
+        "size": "7XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.png?v=1794328792"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-White-8XL",
+        "sku": "",
+        "color": "White",
+        "size": "8XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1.png?v=1794328792"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Red-XS",
+        "sku": "",
+        "color": "Red",
+        "size": "XS",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_3.png?v=1794328793"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Red-7XL",
+        "sku": "",
+        "color": "Red",
+        "size": "7XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_3.png?v=1794328793"
+      },
+      {
+        "id": "jj-nordic-classic-down-jacket-Red-8XL",
+        "sku": "",
+        "color": "Red",
+        "size": "8XL",
+        "price": 324,
+        "compare_at_price": 1340,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_3.png?v=1794328793"
       }
     ],
     "collection": {
@@ -8634,6 +10548,105 @@ export default [
         "available": true,
         "inventory_quantity": 1000,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_f4976706-3ed7-4acd-92cc-797a9b27b256.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Beige-XS",
+        "sku": "",
+        "color": "Beige",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1d73ef6c-3128-434c-8202-4fadc35342ef.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1d73ef6c-3128-434c-8202-4fadc35342ef.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P11_1d73ef6c-3128-434c-8202-4fadc35342ef.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Navy-XS",
+        "sku": "",
+        "color": "Navy",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_03e9c007-d4a9-4c01-aecf-3c54bd1a9232.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Navy-7XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_03e9c007-d4a9-4c01-aecf-3c54bd1a9232.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Navy-8XL",
+        "sku": "",
+        "color": "Navy",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P12_03e9c007-d4a9-4c01-aecf-3c54bd1a9232.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Black-XS",
+        "sku": "",
+        "color": "Black",
+        "size": "XS",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_f4976706-3ed7-4acd-92cc-797a9b27b256.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_f4976706-3ed7-4acd-92cc-797a9b27b256.png?v=1794328797"
+      },
+      {
+        "id": "jj-ravenlock-classic-winter-jacket-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 278,
+        "compare_at_price": 1260,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/P13_f4976706-3ed7-4acd-92cc-797a9b27b256.png?v=1794328797"
       }
     ],
     "collection": {
@@ -8693,7 +10706,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
       },
       {
@@ -8704,7 +10717,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
       },
       {
@@ -8715,7 +10728,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
       },
       {
@@ -8726,7 +10739,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
       },
       {
@@ -8737,7 +10750,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
       },
       {
@@ -8748,7 +10761,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
       },
       {
@@ -8759,7 +10772,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
       },
       {
@@ -8770,7 +10783,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
       },
       {
@@ -8781,7 +10794,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
       },
       {
@@ -8792,7 +10805,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
       },
       {
@@ -8803,7 +10816,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
       },
       {
@@ -8814,7 +10827,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
       },
       {
@@ -8825,7 +10838,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
       },
       {
@@ -8836,7 +10849,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
       },
       {
@@ -8847,7 +10860,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
       },
       {
@@ -8858,7 +10871,7 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
       },
       {
@@ -8869,7 +10882,205 @@ export default [
         "price": 198,
         "compare_at_price": 1098,
         "available": true,
-        "inventory_quantity": 0,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Green-3XL",
+        "sku": "",
+        "color": "Green",
+        "size": "3XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Green-4XL",
+        "sku": "",
+        "color": "Green",
+        "size": "4XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Green-5XL",
+        "sku": "",
+        "color": "Green",
+        "size": "5XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Green-6XL",
+        "sku": "",
+        "color": "Green",
+        "size": "6XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Green-7XL",
+        "sku": "",
+        "color": "Green",
+        "size": "7XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Green-8XL",
+        "sku": "",
+        "color": "Green",
+        "size": "8XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S3a34f57da1f34b34830c76b324917b016.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Beige-3XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "3XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Beige-4XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "4XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Beige-5XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "5XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Beige-6XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "6XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Beige-7XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "7XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Beige-8XL",
+        "sku": "",
+        "color": "Beige",
+        "size": "8XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S70d395d2bab94ecdbd5ca0e0cde0ede9q.webp?v=1794329386"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Black-3XL",
+        "sku": "",
+        "color": "Black",
+        "size": "3XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Black-4XL",
+        "sku": "",
+        "color": "Black",
+        "size": "4XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Black-5XL",
+        "sku": "",
+        "color": "Black",
+        "size": "5XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Black-6XL",
+        "sku": "",
+        "color": "Black",
+        "size": "6XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Black-7XL",
+        "sku": "",
+        "color": "Black",
+        "size": "7XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
+        "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
+      },
+      {
+        "id": "jj-valence-heritage-knit-Black-8XL",
+        "sku": "",
+        "color": "Black",
+        "size": "8XL",
+        "price": 198,
+        "compare_at_price": 1098,
+        "available": true,
+        "inventory_quantity": null,
         "image": "https://cdn.shopify.com/s/files/1/1092/5912/8913/files/S213de07705e24ca7a76fb0910b4ea744l.webp?v=1794329385"
       }
     ],
