@@ -10,7 +10,7 @@ const storefrontFiles = [
   'terms.html',
   'src/store.js',
   'src/styles.css',
-  'assets/winteraura-logo.svg',
+  'assets/jackie-jacket-logo.png',
   'assets/winteraura-winter-hero.jpg',
   'assets/winteraura-jacket-collage.png',
   'assets/winteraura-home-banner-v2.png',

@@ -25,7 +25,7 @@ const STATIC = {
   '/index.html': 'index.html',
   '/src/store.js': 'src/store.js',
   '/src/styles.css': 'src/styles.css',
-  '/assets/winteraura-logo.svg': 'assets/winteraura-logo.svg',
+  '/assets/jackie-jacket-logo.png': 'assets/jackie-jacket-logo.png',
   '/assets/winteraura-winter-hero.jpg': 'assets/winteraura-winter-hero.jpg',
   '/assets/winteraura-jacket-collage.png': 'assets/winteraura-jacket-collage.png',
   '/assets/winteraura-home-banner-v2.png': 'assets/winteraura-home-banner-v2.png',
@@ -176,5 +176,5 @@ export function createServer() {
   });
 }
 if (process.argv[1] && fileURLToPath(import.meta.url)===path.resolve(process.argv[1])) {
-  createServer().listen(PORT,'0.0.0.0',()=>console.log(`WinterAura listening on http://localhost:${PORT}`));
+  createServer().listen(PORT,'0.0.0.0',()=>console.log(`Jackie Jacket listening on http://localhost:${PORT}`));
 }

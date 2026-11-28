@@ -672,8 +672,9 @@ body{background:#f1f1f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
 
 /* Single poster-style homepage banner inspired by the supplied mobile reference. */
 .poster-hero{width:100%;overflow:hidden;background:#090909}
-.poster-hero a,.poster-hero img{display:block;width:100%}
-.poster-hero img{height:auto;aspect-ratio:25/32;object-fit:cover;object-position:center}
+.poster-hero a{display:block;position:relative}
+.poster-hero .poster-photo{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.poster-hero .poster-logo{position:absolute;left:3%;top:43%;width:34%;height:auto}
 
 /* Readable policy and business-information pages. */
 .policy-page{padding-bottom:34px}
