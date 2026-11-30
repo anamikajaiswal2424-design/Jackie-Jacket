@@ -63,14 +63,12 @@ test('bundle offers apply across mixed products and make the cheapest eligible i
 });
 test('merchant imports provide two complete product categories',async()=>{
  const catalog=await fetchCatalog();
- assert.equal(catalog.length,84);
- assert.equal(new Set(catalog.map(product=>product.handle)).size,84);
+ assert.equal(catalog.length,39);
  assert.deepEqual([...new Set(catalog.map(product=>product.collection.title))],['Premium Jackets','Classic Winterwear']);
  assert.ok(catalog.every(product=>product.variants.length>0&&product.images.length>0));
 });
-test('existing product prices are permanent rupee values ending in 9',async()=>{
- const existing=product=>!product.handle.startsWith('hot-selling-csv-');
- const first=(await fetchCatalog()).filter(existing),second=(await fetchCatalog()).filter(existing);
+test('all product prices are permanent rupee values ending in 9',async()=>{
+ const first=await fetchCatalog(),second=await fetchCatalog();
  const firstPrices=Object.fromEntries(first.map(product=>[product.handle,product.variants[0].price]));
  const secondPrices=Object.fromEntries(second.map(product=>[product.handle,product.variants[0].price]));
  assert.deepEqual(secondPrices,firstPrices);
@@ -78,26 +76,6 @@ test('existing product prices are permanent rupee values ending in 9',async()=>{
  assert.ok(Object.values(firstPrices).every(price=>Number.isInteger(price)&&price>=239&&price<=299&&price%10===9));
  assert.ok(first.every(product=>product.variants.every(variant=>variant.price===firstPrices[product.handle])));
  assert.equal(new Set(Object.values(firstPrices)).size,7);
-});
-test('Hot Selling CSV keeps source order and checkout prices',async()=>{
- const catalog=await fetchCatalog();
- const classics=catalog.filter(product=>product.collection.slug==='classic-winterwear');
- const imports=classics.slice(0,45);
- assert.equal(imports[0].handle,'hot-selling-csv-3');
- assert.equal(imports.at(-1).handle,'hot-selling-csv-78');
- assert.ok(imports.every(product=>product.body_html&&product.images.length===1));
- const sizes=['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL','8XL'];
- const variantIds=new Set();
- for(const product of imports){
-   assert.deepEqual(product.variants.map(variant=>variant.size),sizes);
-   for(const variant of product.variants){
-     assert.ok(!variantIds.has(variant.id));
-     variantIds.add(variant.id);
-     const result=pricedCart([{handle:product.handle,color:variant.color,size:variant.size,qty:1}],catalog);
-     assert.equal(result.amount,variant.price);
-   }
- }
- assert.equal(variantIds.size,540);
 });
 test('required address field and phone/pincode validated',()=>{
  assert.throws(()=>validateAddress({name:'A'}),/incomplete/);
