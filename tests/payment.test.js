@@ -63,12 +63,14 @@ test('bundle offers apply across mixed products and make the cheapest eligible i
 });
 test('merchant imports provide two complete product categories',async()=>{
  const catalog=await fetchCatalog();
- assert.equal(catalog.length,39);
+ assert.equal(catalog.length,84);
+ assert.equal(new Set(catalog.map(product=>product.handle)).size,84);
  assert.deepEqual([...new Set(catalog.map(product=>product.collection.title))],['Premium Jackets','Classic Winterwear']);
  assert.ok(catalog.every(product=>product.variants.length>0&&product.images.length>0));
 });
-test('all product prices are permanent rupee values ending in 9',async()=>{
- const first=await fetchCatalog(),second=await fetchCatalog();
+test('existing product prices are permanent rupee values ending in 9',async()=>{
+ const existing=product=>!product.handle.startsWith('hot-selling-csv-');
+ const first=(await fetchCatalog()).filter(existing),second=(await fetchCatalog()).filter(existing);
  const firstPrices=Object.fromEntries(first.map(product=>[product.handle,product.variants[0].price]));
  const secondPrices=Object.fromEntries(second.map(product=>[product.handle,product.variants[0].price]));
  assert.deepEqual(secondPrices,firstPrices);
@@ -76,6 +78,16 @@ test('all product prices are permanent rupee values ending in 9',async()=>{
  assert.ok(Object.values(firstPrices).every(price=>Number.isInteger(price)&&price>=239&&price<=299&&price%10===9));
  assert.ok(first.every(product=>product.variants.every(variant=>variant.price===firstPrices[product.handle])));
  assert.equal(new Set(Object.values(firstPrices)).size,7);
+});
+test('Hot Selling CSV keeps source order and checkout prices',async()=>{
+ const catalog=await fetchCatalog();
+ const classics=catalog.filter(product=>product.collection.slug==='classic-winterwear');
+ const imports=classics.slice(0,45);
+ assert.equal(imports[0].handle,'hot-selling-csv-3');
+ assert.equal(imports.at(-1).handle,'hot-selling-csv-78');
+ assert.ok(imports.every(product=>product.body_html&&product.images.length===1));
+ const result=pricedCart([{handle:imports[0].handle,color:'Default',size:'Free Size',qty:1}],catalog);
+ assert.equal(result.amount,219);
 });
 test('required address field and phone/pincode validated',()=>{
  assert.throws(()=>validateAddress({name:'A'}),/incomplete/);
