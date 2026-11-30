@@ -791,13 +791,22 @@ body { color-scheme: dark; color: var(--winter-ivory); }
   color: var(--winter-canvas);
 }
 .view-all {
-  background: var(--winter-panel);
-  border-color: var(--winter-gold);
+  background: linear-gradient(115deg, #121116, #201614);
+  border-color: #714439;
   color: var(--winter-ivory);
+  box-shadow: 0 9px 24px #b8242b3d;
   animation: none;
-  box-shadow: 0 8px 20px #0003;
 }
 .view-all::before, .view-all-arrow { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .view-all { animation: winterViewAllGlow 2.8s ease-in-out infinite; }
+  .view-all::before { animation: viewAllShine 2.8s ease-in-out infinite; }
+  .view-all-arrow { animation: viewAllArrow 1.25s ease-in-out infinite; }
+}
+@keyframes winterViewAllGlow {
+  0%, 64%, 100% { box-shadow: 0 9px 24px #b8242b3d; }
+  76% { box-shadow: 0 10px 29px #ef444466; }
+}
 .product-page .pdp-media-card, .product-page .thumb { background: #efede7; }
 .product-page .thumb.sel { border-color: var(--winter-gold); }
 .product-page .detail-sale { background: var(--winter-red-solid); color: var(--winter-ivory); }
