@@ -908,3 +908,30 @@ footer::after { border-color: var(--winter-line); }
 .paycard .paymark, .payment-verify-logo, .dialog .qrimg { background-color: var(--winter-ivory); }
 .payname, .dialog.payment-verification-dialog { color: var(--winter-ivory); }
 .dialog.payment-verification-dialog { background: var(--winter-panel); }
+
+/* Keep product descriptions easy to scan on narrow screens. */
+.product-page .productdesc :is(h2, h3, h4) {
+  margin: 24px 0 10px;
+  color: var(--winter-ivory);
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.product-page .productdesc h3:first-of-type { margin-top: 0; }
+.product-page .productdesc ul {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+.product-page .productdesc ul li::marker { content: '✓  '; color: var(--winter-red); }
+.product-page .productdesc li { margin: 5px 0; }
+.product-page .productdesc li p { margin: 0; }
+.product-page .productdesc table { color: var(--winter-muted); }
+.product-page .productdesc :is(th, td) {
+  border-color: var(--winter-line);
+  text-align: left;
+}
+.product-page .productdesc th {
+  background: var(--winter-canvas);
+  color: var(--winter-ivory);
+}
