@@ -1,5 +1,6 @@
 // Products from the merchant-provided jacket 12 CSV, in source order.
-export default [
+const sizes = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL','8XL'];
+const products = [
   {
     "handle": "hot-selling-csv-3",
     "title": "2020 New Winter Men's Jacket Men's Cotton Jacket",
@@ -946,3 +947,12 @@ export default [
     ]
   }
 ];
+
+export default products.map(product => ({
+  ...product,
+  variants: product.variants.flatMap(variant => sizes.map(size => ({
+    ...variant,
+    id: product.handle + '-' + size.toLowerCase(),
+    size,
+  }))),
+}));

@@ -86,8 +86,18 @@ test('Hot Selling CSV keeps source order and checkout prices',async()=>{
  assert.equal(imports[0].handle,'hot-selling-csv-3');
  assert.equal(imports.at(-1).handle,'hot-selling-csv-78');
  assert.ok(imports.every(product=>product.body_html&&product.images.length===1));
- const result=pricedCart([{handle:imports[0].handle,color:'Default',size:'Free Size',qty:1}],catalog);
- assert.equal(result.amount,219);
+ const sizes=['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL','8XL'];
+ const variantIds=new Set();
+ for(const product of imports){
+   assert.deepEqual(product.variants.map(variant=>variant.size),sizes);
+   for(const variant of product.variants){
+     assert.ok(!variantIds.has(variant.id));
+     variantIds.add(variant.id);
+     const result=pricedCart([{handle:product.handle,color:variant.color,size:variant.size,qty:1}],catalog);
+     assert.equal(result.amount,variant.price);
+   }
+ }
+ assert.equal(variantIds.size,540);
 });
 test('required address field and phone/pincode validated',()=>{
  assert.throws(()=>validateAddress({name:'A'}),/incomplete/);
