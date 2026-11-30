@@ -871,3 +871,14 @@ footer::after { border-color: var(--winter-line); }
   background: var(--winter-canvas);
   color: var(--winter-ivory);
 }
+
+.order-totals,
+.summary-quantity {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-ivory);
+}
+.summary-quantity button {
+  background: var(--winter-canvas);
+  color: var(--winter-ivory);
+}
