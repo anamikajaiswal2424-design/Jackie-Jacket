@@ -707,3 +707,195 @@ body{background:#f1f1f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
 .pdp-recs-track.swipe-enabled{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
 .pdp-recs-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
 .pdp-recs-track img{-webkit-user-drag:none}
+
+/* Jackie Jacket colour palette across storefront and checkout. */
+:root {
+  --winter-canvas: #0e1015;
+  --winter-panel: #171a21;
+  --winter-line: #303540;
+  --winter-ivory: #f6f5f0;
+  --winter-muted: #b5b9c3;
+  --winter-red: #ef4444;
+  --winter-red-solid: #b8242b;
+  --winter-gold: #e9aa3b;
+}
+
+body { background: #08090c; }
+.announcement { background: var(--winter-red-solid); color: var(--winter-ivory); }
+.announcement i { color: var(--winter-ivory); }
+.topbar, .site-menu {
+  background: var(--winter-canvas);
+  color: var(--winter-ivory);
+  border-color: var(--winter-line);
+}
+.header-icon, .carticon, .menu-toggle, .site-menu a { color: var(--winter-ivory); }
+.menu-toggle span { background: var(--winter-ivory); }
+.bubble, .site-menu-number { background: var(--winter-red-solid); color: var(--winter-ivory); }
+.site-menu a:is(:active, :focus-visible) { background: var(--winter-panel); }
+.site-menu small, .site-menu-title { color: var(--winter-muted); }
+.topbar .brand img, .poster-hero .poster-logo {
+  filter: brightness(0) invert(96%) sepia(7%) saturate(143%);
+}
+
+:root {
+  --ink: var(--winter-ivory);
+  --muted: var(--winter-muted);
+  --line: var(--winter-line);
+  --accent: var(--winter-gold);
+  --accent-dark: var(--winter-gold);
+  --paper: var(--winter-canvas);
+  --cream: var(--winter-panel);
+  --tint: var(--winter-panel);
+  --green: #80d6a1;
+}
+body { color-scheme: dark; color: var(--winter-ivory); }
+.shell, #app, .policy-page { background: var(--winter-canvas); color: var(--winter-ivory); }
+.store-section-heading h2, .collection-page-head h1, .product-page .detailtitle {
+  color: var(--winter-ivory);
+}
+.store-section-heading > span { background: var(--winter-line); }
+.collection-page-head {
+  background: linear-gradient(160deg, var(--winter-panel), var(--winter-canvas));
+  border-color: var(--winter-line);
+}
+.collection-page-head small { background: var(--winter-panel); color: var(--winter-gold); }
+.collection-page-head .crumb, .product-page .label, .product-page .tax-note {
+  color: var(--winter-muted);
+}
+.card {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px #0003;
+}
+.cardimage { background: #efede7; border-radius: 9px 9px 0 0; }
+.card h3, .card .home-card-current, .product-page .detailprice .price {
+  color: var(--winter-ivory);
+}
+.card .home-card-prices del, .card .home-card-rating-count, .product-page .detailprice .cancel {
+  color: var(--winter-muted);
+}
+.card .home-card-discount, .product-page .detailprice .off { color: #80d6a1; }
+.card .home-card-rating-pill { background: var(--winter-gold); color: var(--winter-canvas); }
+.card .sale-badge, .sale-badge-pdp {
+  background: var(--winter-red-solid);
+  color: var(--winter-ivory);
+}
+.card .cardbutton, .pdp-inline-actions .mainaction {
+  background: var(--winter-ivory);
+  border-color: var(--winter-ivory);
+  color: var(--winter-canvas);
+}
+.card .cardbutton:is(:hover, :active), .pdp-inline-actions .mainaction:hover {
+  background: #e5e1d7;
+  color: var(--winter-canvas);
+}
+.view-all {
+  background: var(--winter-panel);
+  border-color: var(--winter-gold);
+  color: var(--winter-ivory);
+  animation: none;
+  box-shadow: 0 8px 20px #0003;
+}
+.view-all::before, .view-all-arrow { animation: none; }
+.product-page .pdp-media-card, .product-page .thumb { background: #efede7; }
+.product-page .thumb.sel { border-color: var(--winter-gold); }
+.product-page .detail-sale { background: var(--winter-red-solid); color: var(--winter-ivory); }
+.product-page :is(.sizes, .colors) button,
+.product-page .product-quantity button,
+.pdp-inline-actions .secondary,
+.pdp-recs-heading button {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-ivory);
+}
+.product-page :is(.sizes, .colors) button.sel {
+  background: var(--winter-ivory);
+  border-color: var(--winter-ivory);
+  color: var(--winter-canvas);
+}
+.product-page .product-quantity { border-color: var(--winter-line); }
+.product-page :is(.productdesc, .deal-banner), .policy-contact {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-muted);
+}
+.product-page .productdesc :is(h2, h3, h4), .product-page .deal-banner b {
+  color: var(--winter-ivory);
+}
+.policy-page :is(p, ul, address) { color: var(--winter-muted); }
+.policy-contact a { color: var(--winter-gold); }
+.policy-page .policy-note { background: var(--winter-panel); color: var(--winter-muted)!important; }
+#app :is(a, button):focus-visible {
+  outline: 2px solid var(--winter-red);
+  outline-offset: 2px;
+}
+
+footer {
+  background: var(--winter-canvas);
+  border-color: var(--winter-line);
+  color: var(--winter-muted);
+}
+footer :is(strong, a) { color: var(--winter-ivory); }
+footer::after { border-color: var(--winter-line); }
+.footer-logo { filter: brightness(0) invert(96%) sepia(7%) saturate(143%); }
+.poster-hero .poster-logo {
+  filter: brightness(0) invert(96%) sepia(7%) saturate(143%) drop-shadow(0 1px 3px #000a);
+}
+
+/* Apply the same colours to service pages, cart, forms and payment surfaces. */
+:is(.page, footer, .dialog, .cart-drawer) :is(input, textarea, select) {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-ivory);
+}
+:is(input, textarea)::placeholder { color: var(--winter-muted); }
+:is(.boxed, .notice, .checkout-assurance, .privacy-note, .empty, .dialog, .cart-drawer, .sticky, .deal-banner, .deal-time-cell) {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-ivory);
+}
+:is(.cartrow, .cart-drawer-line, .cart-drawer-head, .cart-drawer-foot, .progress) {
+  border-color: var(--winter-line);
+}
+:where(.qty, .quantity, .colors, .sizes, .summary-quantity) button,
+:is(.close, .cart-drawer-close, .payment-verify-close, .checkout-assurance > span, .privacy-note > span) {
+  background: var(--winter-ivory);
+  color: var(--winter-canvas);
+}
+:is(.primary, .drawer-checkout, .actions .mainaction) {
+  background: var(--winter-ivory);
+  border-color: var(--winter-ivory);
+  color: var(--winter-canvas);
+}
+:is(.secondary, .drawer-view-cart, .actions .secondary) {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-ivory);
+}
+.error, .contact-status.failure {
+  background: #391d24;
+  border-color: #70323d;
+  color: #ffb8b8;
+}
+.boxed a[href="/address"] { color: var(--winter-gold)!important; }
+:is(.deal-banner-title strong, .deal-time-cell b, .payment-verify-copy strong) {
+  color: var(--winter-ivory);
+}
+:is(.deal-countdown-label, .deal-colon) { color: var(--winter-gold); }
+:is(.deal-time-cell small, .deal-footnote, .payment-verify-copy, .payment-verify-help, .paysub) {
+  color: var(--winter-muted);
+}
+.paycard {
+  background: var(--winter-panel);
+  border-color: var(--winter-line);
+  color: var(--winter-ivory);
+}
+.paycard-phonepe.sel, .paycard-paytm.sel, .paycard-qr.sel {
+  background: #27232a;
+  border-color: var(--winter-gold);
+  box-shadow: none;
+}
+.paycard .paymark, .payment-verify-logo, .dialog .qrimg { background-color: var(--winter-ivory); }
+.payname, .dialog.payment-verification-dialog { color: var(--winter-ivory); }
+.dialog.payment-verification-dialog { background: var(--winter-panel); }
