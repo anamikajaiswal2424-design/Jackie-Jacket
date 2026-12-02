@@ -21,7 +21,7 @@ export default async function handler(req,res){
     if(!order)return res.status(403).json({success:false,error:'Payment reference not recognized'});
     if(order.status==='paid')return res.status(200).json({success:true,status:'success',txnid:order.txnid,amount:order.amount,utr:order.utr||''});
     if(Date.now()>new Date(order.expiresAt).getTime())return res.status(200).json({success:true,status:'pending',code:'ORDER_EXPIRED',error:'Payment reference has expired. Contact support if you have already paid.'});
-    const result=await checkMongoPayment(order.txnid,order.amount,db.collection('transactions'));
+    const result=await checkMongoPayment(order.txnid,order.amount,undefined,order.createdAt);
     if(result.status==='success'){
       const updated=await db.collection('store_orders').updateOne(
         {_id:order._id,status:'pending'},
