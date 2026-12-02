@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { reportPendingPurchases } from '../lib/metaPurchases.js';
+import { confirmationUrl, reportPendingPurchases } from '../lib/metaPurchases.js';
 
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
@@ -13,7 +13,10 @@ export default async function handler(req,res){
   const token=process.env.META_CAPI_ACCESS_TOKEN;
   if(!token||!process.env.META_PIXEL_ID)return res.status(200).json({skipped:true,reason:'Meta Purchase reporting is not configured'});
   try{
-    const result=await reportPendingPurchases(token);
+    const legacySourceUrl=confirmationUrl(req);
+    const current=await reportPendingPurchases(token,{timeLimitMs:10_000});
+    const legacy=await reportPendingPurchases(token,{legacySourceUrl,timeLimitMs:10_000});
+    const result=Object.fromEntries(Object.keys(current).map(key=>[key,current[key]+legacy[key]]));
     return res.status(result.failed?503:200).json(result);
   }catch(error){
     console.error('report-purchases',error?.name||'Error');

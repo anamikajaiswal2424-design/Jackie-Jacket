@@ -58,7 +58,7 @@ function createOrders(order){
     async findOneAndUpdate(filter,update){
       const due=order.nextCheckAt&&order.nextCheckAt<=filter.nextCheckAt.$lte;
       const live=order.expiresAt>filter.expiresAt.$gt;
-      if(!due||!live)return null;applyUpdate(order,update);return structuredClone(order);
+      if(!due||!live||(filter.sourceUrl&&filter.sourceUrl!==order.sourceUrl))return null;applyUpdate(order,update);return structuredClone(order);
     },
     async updateOne(filter,update){
       const sameLease=!filter.nextCheckAt||order.nextCheckAt?.getTime()===filter.nextCheckAt.getTime();
@@ -100,4 +100,19 @@ test('an already-sent transaction is deduplicated without a second Meta call',as
   const state={...fixture(now,true,{state:'sent',eventId:'12345',sentAt,attemptCount:1}),now};let calls=0;
   const result=await reportPendingPurchases('token',options(state,async()=>{calls++;return accepted()}));
   assert.equal(result.deduplicated,1);assert.equal(calls,0);assert.equal(state.orders.order.state,'sent');
+});
+
+
+test('legacy reporting only sends orders for the configured storefront',async()=>{
+  const now=new Date('2026-11-15T13:00:00.000Z');
+  const state={...fixture(now),now};
+  let calls=0;
+  const opts=options(state,async()=>{calls++;return accepted()});
+  const other=await reportPendingPurchases('token',{...opts,legacySourceUrl:'https://other.example/PaymentConfirmation'});
+  assert.equal(other.sent,0);
+  assert.equal(calls,0);
+  const own=await reportPendingPurchases('token',{...opts,legacySourceUrl:state.orders.order.sourceUrl});
+  assert.equal(own.sent,1);
+  assert.equal(calls,1);
+  assert.equal(state.orders.order.sentToPixelId,process.env.META_PIXEL_ID);
 });
