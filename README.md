@@ -57,6 +57,12 @@ The included flow is based on the supplied ZIP's **PhonePe native COLLECT**, **P
 
 The entire codebase never requires a UPI PIN. No MongoDB connection string is sent to the browser. Receipt data and customer address are stored on the order in MongoDB and should be handled according to your finalized privacy/retention policy.
 
+### Jackie Jacket late Purchase reporting on Vercel
+
+Production uses `paytm_db` from `MONGODB_URI`. With `PAYTM_RECEIPTS_USE_ORDER_DB=true`, the merchant listener writes `SUCCESS` receipts to that database's `transactions` collection. Include the original Paytm payment timestamp and the exact five-digit payment comment. The scheduled `/api/report-purchases` function uses `CRON_SECRET` and processes the Jackie queue plus legacy events with the configured confirmation URL.
+
+The job prioritizes verified payments from the previous 24 hours, marks matched `store_orders` records paid and sends eligible queued events using the original event ID. Existing acceptance records are reused across both queues. If Meta does not confirm the result of an outbound request, the receipt and queue retain `delivery_unknown` for review.
+
 ## Analytics
 
 Optional Google Ads `conversion` event is emitted only after **successful API verification** and includes `transaction_id`/value/currency. Local dedup avoids duplicate conversion requests on refresh. The code does **not** count Proceed to Pay as a Purchase, and no URL query parameter alone triggers a purchase. Google/Meta IDs are public tags, not private credentials.

@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import { paymentVerificationQuery } from '../lib/paymentVerification.js';
 import { buildUpiUrl,buildPaytmIntent,buildPhonepeIntent,buildQrCodeUrl } from '../lib/paymentLinks.js';
 import { chargeableQuantity,fetchCatalog,pricedCart,validateAddress } from '../lib/catalog.js';
+import {
+ checkMongoPayment,
+ markMetaPurchaseDeliveryUnknown,
+ markMetaPurchaseFailed,
+ markMetaPurchaseProcessing,
+ markMetaPurchaseSent,
+ mirrorAcceptedReceipt,
+ providerPaymentTimeMilliseconds,
+} from '../lib/paymentDatabase.js';
 const id='12345';
 test('all methods preserve exact 5 digit comment and amount',()=>{
  const upi=buildUpiUrl(299,id,'test@paytm','Store'),paytm=buildPaytmIntent(299,id,'test@paytm','Store');
@@ -19,6 +28,97 @@ test('verify matches unique successful imported receipt exact amount and comment
  assert.equal(query.$and[0].$or[0].comment.test('123456'),false);
  assert.equal(query.$expr.$eq[1],29900);
  assert.equal(query.status.$regex.test('PENDING'),false);
+});
+
+test('provider time preserves real receipt dates in Date, ISO, seconds or milliseconds form', () => {
+ const payment = new Date('2026-01-01T10:02:00.000Z');
+ for (const value of [payment, payment.toISOString(), +payment, +payment / 1_000, String(+payment)]) {
+  assert.equal(providerPaymentTimeMilliseconds({ paymentTime: value }), +payment);
+ }
+ assert.equal(providerPaymentTimeMilliseconds({ paymentTime: 'invalid', orderCompletedTime: payment }), +payment);
+ assert.equal(providerPaymentTimeMilliseconds({ paidAt: true, createdAt: payment, updatedAt: payment }), undefined);
+});
+
+test('same-database receipt verification requires a real timestamp in the original checkout window', async t => {
+ const previous = process.env.PAYTM_RECEIPTS_USE_ORDER_DB;
+ process.env.PAYTM_RECEIPTS_USE_ORDER_DB = 'true';
+ t.after(() => {
+  if (previous === undefined) delete process.env.PAYTM_RECEIPTS_USE_ORDER_DB;
+  else process.env.PAYTM_RECEIPTS_USE_ORDER_DB = previous;
+ });
+
+ const now = Date.now();
+ const created = new Date(now - 60_000);
+ const receipt = { _id: 'fixture-receipt', status: 'SUCCESS', amount: 299, comment: id, createdAt: created };
+ let claims = 0;
+ const transactions = {
+  find: () => ({ limit: () => ({ toArray: async () => [receipt] }) }),
+  async findOneAndUpdate() { claims++; return receipt; },
+ };
+ for (const paymentTime of [undefined, +created - 1, now + 30_000]) {
+  receipt.paymentTime = paymentTime;
+  assert.deepEqual(await checkMongoPayment(id, 299, transactions, created), { status: 'pending' });
+ }
+ const earlierCheckout = new Date(now - 2 * 86_400_000);
+ receipt.paymentTime = +earlierCheckout + 86_400_000;
+ assert.deepEqual(await checkMongoPayment(id, 299, transactions, earlierCheckout), { status: 'pending' });
+ assert.equal(claims, 0);
+
+ receipt.orderCompletedTime = new Date(+created + 1_000);
+ delete receipt.paymentTime;
+ const verified = await checkMongoPayment(id, 299, transactions, created);
+ assert.equal(verified.status, 'success');
+ assert.equal(verified.eventTime, Math.floor(+receipt.orderCompletedTime / 1_000));
+ assert.deepEqual(verified.paymentTime, receipt.orderCompletedTime);
+
+ delete receipt.orderCompletedTime;
+ assert.equal((await checkMongoPayment(id, 299, transactions)).eventTime, undefined);
+});
+
+test('Meta receipt states protect accepted and uncertain deliveries and preserve the destination Pixel', async () => {
+ const writes = [];
+ const transactions = {
+  async findOneAndUpdate(filter, update) { writes.push({ filter, update }); },
+  async updateOne(filter, update) { writes.push({ filter, update }); },
+ };
+ const failedAt = new Date('2026-01-01T10:03:00.000Z');
+ const purchase = { eventId: id, amount: 299, eventTime: 1767261720, pixelId: '123456789', failedAt };
+ await markMetaPurchaseProcessing('receipt', purchase, transactions);
+ await markMetaPurchaseFailed('receipt', purchase, transactions);
+ await markMetaPurchaseDeliveryUnknown('receipt', { ...purchase, error: 'X'.repeat(501) }, transactions);
+ await markMetaPurchaseSent('receipt', purchase, transactions);
+
+ const [processing, failed, unknown, sent] = writes;
+ assert.deepEqual(processing.filter['metaPurchase.state'], { $nin: ['sent', 'processing', 'delivery_unknown'] });
+ assert.equal(processing.filter['metaPurchase.sentAt'], null);
+ assert.equal(processing.filter['metaPurchase.lastAcceptedAt'], null);
+ assert.equal(processing.update.$unset['metaPurchase.rejectionConfirmed'], '');
+ assert.equal(failed.update.$set['metaPurchase.rejectionConfirmed'], true);
+ assert.deepEqual(unknown.filter['metaPurchase.state'], { $ne: 'sent' });
+ assert.equal(unknown.update.$set['metaPurchase.state'], 'delivery_unknown');
+ assert.equal(unknown.update.$set['metaPurchase.lastError'].length, 500);
+ assert.equal(unknown.update.$set['metaPurchase.failedAt'], failedAt);
+ assert.equal(unknown.update.$unset['metaPurchase.nextRetryAt'], '');
+ assert.equal(unknown.update.$unset['metaPurchase.rejectionConfirmed'], '');
+ assert.equal(sent.update.$set['metaPurchase.destinationPixelId'], purchase.pixelId);
+ assert.equal(sent.update.$unset['metaPurchase.rejectionConfirmed'], '');
+});
+
+test('an accepted Track03 receipt keeps its provider time and Pixel when mirrored', async () => {
+ const createdAt = new Date('2026-01-01T10:00:00.000Z');
+ const orderCompletedTime = new Date(+createdAt + 120_000);
+ const sentAt = new Date(+orderCompletedTime + 60_000);
+ const receipt = { _id: 'receipt', status: 'SUCCESS', comment: id, amount: 299, orderCompletedTime,
+  metaPurchase: { state: 'sent', eventId: id, sentAt, destinationPixelId: '123456789' } };
+ const acceptedOrder = { _id: id, amount: 299, transactionId: receipt._id, createdAt };
+ const source = { async findOne() { return receipt; } };
+ const target = { async updateOne(filter, update) {
+  assert.deepEqual(filter, { _id: 'receipt', verifiedOrderId: id });
+  assert.equal(update.$setOnInsert.orderCompletedTime, orderCompletedTime);
+  assert.equal(update.$set.metaPurchase.sentAt, sentAt);
+  assert.equal(update.$set.metaPurchase.destinationPixelId, '123456789');
+ } };
+ assert.equal(await mirrorAcceptedReceipt(acceptedOrder, source, target), true);
 });
 test('server rejects manipulated cart prices and unavailable sizes',()=>{
  const catalog=[{handle:'jacket',title:'Jacket',variants:[{id:1,option1:'S',price:'299',available:true}]}];

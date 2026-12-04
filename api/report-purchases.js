@@ -10,6 +10,7 @@ export default async function handler(req,res){
   if(!secret||supplied.length!==expected.length||!timingSafeEqual(supplied,expected)){
     return res.status(401).json({error:'Unauthorized'});
   }
+  if(process.env.VERCEL_ENV==='preview')return res.status(403).json({error:'Production job only'});
   const token=process.env.META_CAPI_ACCESS_TOKEN;
   if(!token||!process.env.META_PIXEL_ID)return res.status(200).json({skipped:true,reason:'Meta Purchase reporting is not configured'});
   try{
@@ -17,6 +18,10 @@ export default async function handler(req,res){
     const current=await reportPendingPurchases(token,{timeLimitMs:10_000});
     const legacy=await reportPendingPurchases(token,{legacySourceUrl,timeLimitMs:10_000});
     const result=Object.fromEntries(Object.keys(current).map(key=>[key,current[key]+legacy[key]]));
+    console.info('Jackie Purchase processing completed', {
+      sent:result.sent, deduplicated:result.deduplicated, failed:result.failed,
+      recentAttempted:result.recentAttempted, checkoutStatusesRepaired:result.backfilled, deliveryUnknown:result.deliveryUnknown,
+    });
     return res.status(result.failed?503:200).json(result);
   }catch(error){
     console.error('report-purchases',error?.name||'Error');

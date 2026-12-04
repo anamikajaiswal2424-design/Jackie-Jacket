@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { mongoDb } from '../lib/mongo.js';
-import { checkMongoPayment } from '../lib/paymentDatabase.js';
+import { settleCheckoutPayment } from '../lib/checkoutPayments.js';
 
 export async function validateOrder(db,txnid,paymentToken){
   if(typeof txnid!=='string'||!/^\d{5}$/.test(txnid)||typeof paymentToken!=='string'||! /^[0-9a-f]{64}$/.test(paymentToken))return null;
@@ -21,20 +21,9 @@ export default async function handler(req,res){
     if(!order)return res.status(403).json({success:false,error:'Payment reference not recognized'});
     if(order.status==='paid')return res.status(200).json({success:true,status:'success',txnid:order.txnid,amount:order.amount,utr:order.utr||''});
     if(Date.now()>new Date(order.expiresAt).getTime())return res.status(200).json({success:true,status:'pending',code:'ORDER_EXPIRED',error:'Payment reference has expired. Contact support if you have already paid.'});
-    const result=await checkMongoPayment(order.txnid,order.amount,undefined,order.createdAt);
+    const result=await settleCheckoutPayment(order,{loadOrders:()=>db.collection('store_orders')});
     if(result.status==='success'){
-      const updated=await db.collection('store_orders').updateOne(
-        {_id:order._id,status:'pending'},
-        {$set:{status:'paid',utr:result.utr,paidAt:new Date(),updatedAt:new Date()}}
-      );
-      if(updated.modifiedCount!==1){
-        // A concurrent poll might already have confirmed this order. Never report
-        // success without a persisted 'paid' state.
-        const latest=await db.collection('store_orders').findOne({_id:order._id});
-        if(latest?.status!=='paid')return res.status(200).json({success:true,status:'pending'});
-        return res.status(200).json({success:true,status:'success',txnid:latest.txnid,amount:latest.amount,utr:latest.utr||''});
-      }
-      return res.status(200).json({success:true,status:'success',txnid:order.txnid,amount:order.amount,utr:result.utr});
+      return res.status(200).json({success:true,status:'success',txnid:order.txnid,amount:order.amount,utr:result.utr||''});
     }
     return res.status(200).json({success:true,status:'pending'});
   }catch(e){console.error('verify-payment',e.name,e.code||'');return res.status(503).json({success:false,status:'pending',error:'Payment verification is temporarily unavailable. Do not pay again.'});}
