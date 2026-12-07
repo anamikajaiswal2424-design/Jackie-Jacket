@@ -149,14 +149,14 @@ function cardPrices(p){
  const discount=Number.isFinite(mrp)&&Number.isFinite(now)&&mrp>now&&now>0?Math.round((mrp-now)/mrp*100):0;
  return '<div class="home-card-prices"><strong class="home-card-current">'+money(now)+'</strong>'+(discount?'<del>'+money(mrp)+'</del><span class="home-card-discount">(-'+discount+'%)</span>':'')+'</div>';
 }
-function cardRating(p,homeCard){
- const display=homeCard?productRating(p):catalogRating(p);
+function cardRating(p,ratingPlacement){
+ const display=ratingPlacement?productRating(p):catalogRating(p);
  if(!display)return '';
  const {rating,count,counts}=display;
- const label=counts?'ratings':'ratings';
- return '<div class="home-card-rating'+(homeCard?' home-card-rating--home':'')+'" aria-label="'+rating+' out of 5 from '+count+' '+label+'"><span class="home-card-rating-pill">'+rating+' <span aria-hidden="true">★</span></span><span class="home-card-rating-count">'+ratingCountText(count)+' '+label+'</span></div>';
+ const label=counts&&ratingPlacement==='suggestion'?'sample ratings':'ratings';
+ return '<div class="home-card-rating'+(ratingPlacement?' home-card-rating--home':'')+'" aria-label="'+rating+' out of 5 from '+count+' '+label+'"><span class="home-card-rating-pill">'+rating+' <span aria-hidden="true">★</span></span><span class="home-card-rating-count">'+ratingCountText(count)+' '+label+'</span></div>';
 }
-function card(p,homeCard=false){return '<article class="card"><a href="/product/'+encodeURIComponent(p.handle)+'" data-link><div class="cardimage"><span class="sale-badge">SALE</span>'+img(p.image,p.title)+'</div><h3>'+esc(p.title)+'</h3></a>'+cardPrices(p)+cardRating(p,homeCard)+'<button type="button" class="cardbutton" data-quick="'+esc(p.handle)+'">Add to cart</button></article>'}
+function card(p,ratingPlacement=''){return '<article class="card"><a href="/product/'+encodeURIComponent(p.handle)+'" data-link><div class="cardimage"><span class="sale-badge">SALE</span>'+img(p.image,p.title)+'</div><h3>'+esc(p.title)+'</h3></a>'+cardPrices(p)+cardRating(p,ratingPlacement)+'<button type="button" class="cardbutton" data-quick="'+esc(p.handle)+'">Add to cart</button></article>'}
 const homeProductOrder={
   'premium-jackets':[
     'landscape-jacquard-padded-jacket-men',
@@ -208,7 +208,7 @@ function categorySection({items,meta}){
   const viewAll=items.length>shown.length
     ? '<a class="view-all" data-link href="'+collectionPath+'" aria-label="View all '+esc(meta.categoryTitle)+' products"><span>VIEW ALL PRODUCTS</span><span class="view-all-arrow" aria-hidden="true">→</span></a>'
     : '';
-  return '<section class="category-section" id="'+id+'"><div class="secthead store-section-heading"><span aria-hidden="true"></span><a class="category-title-link" data-link href="'+collectionPath+'"><h2>'+esc(meta.categoryTitle)+'</h2></a><span aria-hidden="true"></span></div><div class="grid" id="'+gridId+'">'+shown.map(p=>card(p,true)).join('')+'</div>'+viewAll+'</section>';
+  return '<section class="category-section" id="'+id+'"><div class="secthead store-section-heading"><span aria-hidden="true"></span><a class="category-title-link" data-link href="'+collectionPath+'"><h2>'+esc(meta.categoryTitle)+'</h2></a><span aria-hidden="true"></span></div><div class="grid" id="'+gridId+'">'+shown.map(p=>card(p,'home')).join('')+'</div>'+viewAll+'</section>';
 }
 
 function homeBanner(){
@@ -420,7 +420,7 @@ function recommendationSlider(p){
  const items=others.filter(item=>item.category===p.category)
    .concat(others.filter(item=>item.category!==p.category)).slice(0,10);
  if(!items.length)return '';
- return '<section class="pdp-recs" aria-labelledby="recs-title"><div class="pdp-recs-heading"><h2 id="recs-title">You May Also Like</h2><div><button type="button" data-recs-step="-1" aria-label="Previous products" aria-controls="recs-track">‹</button><button type="button" data-recs-step="1" aria-label="Next products" aria-controls="recs-track">›</button></div></div><div id="recs-track" class="pdp-recs-track" tabindex="0" aria-label="Suggested products">'+items.map(p=>card(p)).join('')+'</div></section>';
+ return '<section class="pdp-recs" aria-labelledby="recs-title"><div class="pdp-recs-heading"><h2 id="recs-title">You May Also Like</h2><div><button type="button" data-recs-step="-1" aria-label="Previous products" aria-controls="recs-track">‹</button><button type="button" data-recs-step="1" aria-label="Next products" aria-controls="recs-track">›</button></div></div><div id="recs-track" class="pdp-recs-track" tabindex="0" aria-label="Suggested products">'+items.map(p=>card(p,'suggestion')).join('')+'</div></section>';
 }
 function detail(p){
  if(!p)return '<div class="page"><h1>Product not found</h1><a href="/" data-link class="primary">Home</a></div>';
