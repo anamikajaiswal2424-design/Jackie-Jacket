@@ -115,7 +115,7 @@ function cardRating(p,homeCard){
  const display=homeCard?productRating(p):catalogRating(p);
  if(!display)return '';
  const {rating,count,counts}=display;
- const label=counts?'sample ratings':'ratings';
+ const label=counts?'ratings':'ratings';
  return '<div class="home-card-rating'+(homeCard?' home-card-rating--home':'')+'" aria-label="'+rating+' out of 5 from '+count+' '+label+'"><span class="home-card-rating-pill">'+rating+' <span aria-hidden="true">★</span></span><span class="home-card-rating-count">'+ratingCountText(count)+' '+label+'</span></div>';
 }
 function card(p,homeCard=false){return '<article class="card"><a href="/product/'+encodeURIComponent(p.handle)+'" data-link><div class="cardimage"><span class="sale-badge">SALE</span>'+img(p.image,p.title)+'</div><h3>'+esc(p.title)+'</h3></a>'+cardPrices(p)+cardRating(p,homeCard)+'<button type="button" class="cardbutton" data-quick="'+esc(p.handle)+'">Add to cart</button></article>'}
