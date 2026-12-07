@@ -882,3 +882,72 @@ footer::after { border-color: var(--winter-line); }
   background: var(--winter-canvas);
   color: var(--winter-ivory);
 }
+
+.card .home-card-rating--home .home-card-rating-pill {
+    background: #21733a;
+    color: #fff;
+}
+
+.card .home-card-rating--home .home-card-rating-count {
+    white-space: normal;
+}
+
+.product-page .exact-reviews {
+    margin-top: 20px;
+    padding: clamp(14px, 4vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--winter-panel, #161920);
+    color: inherit;
+    font-family: inherit;
+}
+
+.product-page .exact-reviews h2 {
+    margin: 0 0 12px;
+    color: inherit;
+    font-size: clamp(19px, 4vw, 24px);
+}
+
+.product-review-disclosure {
+    margin: 0 0 14px;
+    font-size: 12px;
+}
+
+.product-page .exact-average {
+    padding: 8px;
+    border-radius: 8px;
+    background: #21733a;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.product-page .exact-average span { font-size: inherit; }
+.product-page .exact-total,
+.product-page .exact-star,
+.product-page .exact-count { color: inherit; font-size: 12px; }
+.product-page .exact-star { width: 62px; }
+.product-page .exact-count { width: 28px; }
+.product-page .exact-track { background: #ffffff26; }
+.product-page .exact-fill { background: #4caf63; }
+.product-page .exact-rating-row:nth-child(2) .exact-fill { background: #7caf39; }
+.product-page .exact-rating-row:nth-child(3) .exact-fill { background: #b3ad28; }
+.product-page .exact-rating-row:nth-child(4) .exact-fill { background: #ef9323; }
+.product-page .exact-rating-row:nth-child(5) .exact-fill { background: #df5138; }
+.product-page .exact-rating-content + .product-review-disclosure { margin: 14px 0 0; }
+
+.product-review-entry {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.product-review-entry h3,
+.product-review-entry p { margin: 0; font-size: 13px; }
+.product-review-entry p { margin-top: 6px; }
+.product-review-stars { color: #80cc8f; }
+
+@media (max-width: 480px) {
+    .product-page .exact-rating-left { width: 78px; }
+    .product-page .exact-rating-content { gap: 9px; }
+}

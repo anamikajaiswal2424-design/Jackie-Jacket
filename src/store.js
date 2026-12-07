@@ -4,15 +4,6 @@ const CART='winteraura-cart-v1', ADDRESS='winteraura-address-v1', PAYMENT='winte
 const SIZES=['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL','7XL','8XL'];
 const app=document.getElementById('app'),stick=document.getElementById('actionArea'),dialog=document.getElementById('dialogArea'),cartDrawer=document.getElementById('cartDrawerArea'),shell=document.getElementById('shell'),menuToggle=document.querySelector('[data-menu-toggle]'),siteMenu=document.getElementById('siteMenu');
 let products=[],genZCollection=null,loading=true,catalogError='',selectedColor='',selectedSize='',selectedQty=1,imageIndex=0,quickProduct=null,quickColor='',quickSize='',quickQty=1,lastAdded='',cartDrawerOpen=false,cartDrawerTrigger=null,siteMenuOpen=false;
-const reviews = [
-    { rating: 5 },
-    { rating: 5 },
-    { rating: 4 },
-    { rating: 3 },
-    { rating: 5 }
-];
-
-reviewSection(reviews);
 const activityCache=new Map(),activityFetchedAt=new Map(),activityRequests=new Set();
 const purchaseDemoProfiles=[["Riya","Bengaluru"],["Neha","Ahmedabad"],["Priya","Jaipur"],["Ananya","Pune"],["Kavya","Mumbai"],["Sneha","Surat"],["Pooja","Indore"],["Aditi","Delhi"],["Meera","Hyderabad"],["Isha","Chennai"],["Aarav","Lucknow"],["Rohit","Nagpur"],["Rahul","Chandigarh"],["Arjun","Bhopal"],["Karan","Vadodara"],["Nikhil","Kochi"],["Sanya","Kolkata"],["Diya","Patna"],["Tanvi","Nashik"],["Vivek","Bhubaneswar"]];
 let demoPurchaseQueue=[],demoPurchaseCurrent=null,demoPurchaseChangedAt=0;
@@ -45,112 +36,83 @@ function cartTotals(items=cart()){
 }
 function offerMessage(qty){if(!offerSessionReady)return 'Preparing your 1-hour bundle offer';if(!offerActive())return 'This bundle offer has ended';const free=Math.max(0,Number(qty||1)-chargeableQuantity(qty));if(free)return free+' item'+(free>1?'s':'')+' FREE in this bundle';const next=Number(qty||1)===1?2:Number(qty||1)===2?1:Number(qty||1)===4?1:Math.max(1,5-(Number(qty||1)%5));return 'Add '+next+' more to unlock the next free item'}
 function trustStrip(){return '<section class="trust-strip" aria-label="Shopping assurances"><div class="trust-item"><span class="trust-icon" aria-hidden="true">✓</span><span><b>Server-verified</b><small>Payment confirmation</small></span></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">♢</span><span><b>Free delivery</b><small>In 2 days</small></span></div><div class="trust-item"><span class="trust-icon" aria-hidden="true">⌁</span><span><b>Privacy-first</b><small>UPI PIN never asked</small></span></div></section>'}
-function ratingSummary(p,detail=false){const rating=Number(p?.rating),count=Number(p?.ratingCount);if(Number.isFinite(rating)&&rating>0&&rating<=5&&Number.isInteger(count)&&count>0)return '<div class="'+(detail?'ratingline':'card-rating')+'" aria-label="'+rating+' out of 5 from '+count+' verified ratings"><span class="rating-badge">'+rating.toFixed(1)+' ★</span><'+(detail?'a href="#reviews"':'span class="rating-count"')+'>'+count+' Ratings</'+(detail?'a':'span')+'></div>';return '<div class="'+(detail?'ratingline':'card-rating')+'" aria-label="New product with no verified ratings yet"><span class="rating-badge rating-new">New ★</span><'+(detail?'a href="#reviews"':'span class="rating-count"')+'>No ratings yet</'+(detail?'a':'span')+'></div>'}
 function deliveryPromise(){return '<div class="delivery-promise"><span aria-hidden="true">✓</span>Free delivery in 2 days</div>'}
-const sampleRatingCache=new Map();
-function sampleRating(p){const key=String(p?.handle||p?.title||'product');if(!sampleRatingCache.has(key))sampleRatingCache.set(key,{rating:(4.2+Math.floor(Math.random()*5)/10).toFixed(1),count:6666+Math.floor(Math.random()*3334)});return sampleRatingCache.get(key)}
-function reviewSummary(p,compact=false){
- const rating=Number(p?.rating),count=Number(p?.ratingCount);
- const verified=Number.isFinite(rating)&&rating>0&&rating<=5&&Number.isInteger(count)&&count>0;
- const display=verified?{rating:rating.toFixed(1),count}:sampleRating(p);
- const label=verified?'customer ratings':'ratings';
- return '<div class="rating-display'+(compact?' rating-display--card':'')+'"><div class="rating-black" aria-label="'+display.rating+' out of 5 with '+display.count+' '+label+'"><span class="rating-black-stars" aria-hidden="true">★★★★★</span><strong class="rating-black-grade">Excellent</strong><span class="rating-black-sep">|</span><strong class="rating-black-score">'+display.rating+'</strong><span class="rating-black-sep">|</span><span class="rating-black-count">'+display.count.toLocaleString('en-IN')+' '+(verified?'Ratings':'Reviews')+'</span></div>'+(verified?'':'<small class="rating-disclosure">customer reviews</small>')+'</div>'
+
+const sampleReviewProfiles=[
+ {counts:[16,5,2,1,0],reviews:[
+  {stars:5,text:'The knit feels soft, and the fit leaves room for a layer underneath.'},
+  {stars:4,text:'Comfortable for everyday wear. The sleeves are a little long for me.'}
+ ]},
+ {counts:[13,7,3,1,1],reviews:[
+  {stars:5,text:'Easy to layer over a T-shirt, and the fabric feels comfortable.'},
+  {stars:4,text:'I like the colour and fit. The fabric is lighter than I expected.'}
+ ]}
+];
+const reviewLevels=['Very Good','Good','Ok-Ok','Bad','Very Bad'];
+const reviewProfileIndex=(()=>{
+ const key='winteraura-sample-review-profile';
+ try{
+  const navigation=performance.getEntriesByType('navigation')[0];
+  const previous=sessionStorage.getItem(key);
+  const index=(previous==='1'?1:0)^(navigation?.type==='reload'?1:0);
+  sessionStorage.setItem(key,String(index));
+  return index;
+ }catch{return Math.floor(Math.random()*sampleReviewProfiles.length)}
+})();
+const ratingCountText=count=>count.toLocaleString('en-IN');
+function catalogRating(p){
+ const rating=Number(p.rating),count=Number(p.ratingCount);
+ if(Number.isFinite(rating)&&rating>0&&rating<=5&&Number.isInteger(count)&&count>0){
+  return {rating:rating.toFixed(1),count};
+ }
 }
-// function reviewSection(){return '<section class="reviews" id="reviews"><div class="reviewhead"><div><span class="eyebrow">Customer feedback</span><h2>Customer Reviews</h2></div><span class="verified-label">Verified reviews only</span></div><div class="review-empty"><span class="stars stars-large" aria-hidden="true">☆☆☆☆☆</span><h3>No verified reviews yet</h3><p>This is a new store. Purchase-linked customer feedback will appear here when it becomes available—no copied or invented testimonials.</p></div></section>'}
-
- 
-
-function reviewSection() {
-
-    // Random demo ratings on each page refresh
-    const five = Math.floor(Math.random() * 15000) + 10000;
-    const four = Math.floor(Math.random() * 7000) + 4000;
-    const three = Math.floor(Math.random() * 1500) + 300;
-    const two = Math.floor(Math.random() * 300) + 50;
-    const one = Math.floor(Math.random() * 150) + 20;
-
-    const ratings = [
-        { star: 5, count: five, color: "#388e3c" },
-        { star: 4, count: four, color: "#388e3c" },
-        { star: 3, count: three, color: "#388e3c" },
-        { star: 2, count: two, color: "#ff9800" },
-        { star: 1, count: one, color: "#f44336" }
-    ];
-
-    const total = ratings.reduce((sum, r) => sum + r.count, 0);
-
-    const average = (
-        ratings.reduce((sum, r) => sum + r.star * r.count, 0) / total
-    ).toFixed(1);
-
-    return `
-        <section id="reviews" class="exact-reviews">
-
-            <h2>Ratings & Reviews</h2>
-
-            <div class="exact-rating-content">
-
-                <div class="exact-rating-left">
-
-                    <div class="exact-average">
-                        ${average} <span>★</span>
-                    </div>
-
-                    <div class="exact-total">
-                        ${total.toLocaleString("en-IN")}<br>
-                        Ratings &<br>
-                        ${Math.floor(total * 0.06).toLocaleString("en-IN")}<br>
-                        Reviews
-                    </div>
-
-                </div>
-
-                <div class="exact-rating-right">
-
-                    ${ratings.map(item => `
-                        <div class="exact-rating-row">
-
-                            <span class="exact-star">
-                                ${item.star} ★
-                            </span>
-
-                            <div class="exact-track">
-                                <div class="exact-fill"
-                                    style="
-                                        width:${item.count / total * 100}%;
-                                        background:${item.color};
-                                    ">
-                                </div>
-                            </div>
-
-                            <span class="exact-count">
-                                ${item.count.toLocaleString("en-IN")}
-                            </span>
-
-                        </div>
-                    `).join("")}
-
-                </div>
-
-            </div>
-        </section>
-    `;
+function productRating(p){
+ const actual=catalogRating(p);
+ if(actual)return actual;
+ let hash=0;
+ for(const character of p.handle)hash=(hash*31+character.charCodeAt(0))>>>0;
+ const {counts,reviews}=sampleReviewProfiles[(hash+reviewProfileIndex)%sampleReviewProfiles.length];
+ const count=counts.reduce((sum,value)=>sum+value,0);
+ const rating=(counts.reduce((sum,value,index)=>sum+value*(5-index),0)/count).toFixed(1);
+ return {rating,count,counts,reviews};
+}
+function reviewSection(p){
+ const {rating,count,counts,reviews}=productRating(p);
+ return `<section id="reviews" class="exact-reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">Ratings &amp; Reviews</h2>
+  ${counts?'<p class="product-review-disclosure">Sample ratings and reviews for display</p>':''}
+  <div class="exact-rating-content">
+   <div class="exact-rating-left">
+    <div class="exact-average" aria-label="${rating} out of 5">${rating} <span aria-hidden="true">★</span></div>
+    <div class="exact-total">${ratingCountText(count)} ratings</div>
+   </div>
+   ${counts?`<div class="exact-rating-right">${counts.map((value,index)=>`
+    <div class="exact-rating-row">
+     <span class="exact-star">${reviewLevels[index]}</span>
+     <div class="exact-track" aria-hidden="true"><div class="exact-fill" style="width:${value/count*100}%"></div></div>
+     <span class="exact-count">${ratingCountText(value)}</span>
+    </div>`).join('')}</div>`:''}
+  </div>
+  ${reviews?reviews.map(review=>`<article class="product-review-entry">
+   <h3><span class="product-review-stars" aria-label="${review.stars} out of 5">${'★'.repeat(review.stars)}</span> ${reviewLevels[5-review.stars]}</h3>
+   <p>${esc(review.text)}</p>
+  </article>`).join(''):'<p class="product-review-disclosure">No written reviews available.</p>'}
+ </section>`;
 }
 
- 
- 
- function checkoutAssurance(){return '<div class="checkout-assurance"><span aria-hidden="true">✓</span><p><b>Protected checkout</b><br>Price, stock and payment status are checked by the server before an order is confirmed.</p></div>'}
 function cardPrices(p){
  const now=Number(p?.price||0),mrp=Number(p?.compareAtPrice||0);
  const discount=Number.isFinite(mrp)&&Number.isFinite(now)&&mrp>now&&now>0?Math.round((mrp-now)/mrp*100):0;
  return '<div class="home-card-prices"><strong class="home-card-current">'+money(now)+'</strong>'+(discount?'<del>'+money(mrp)+'</del><span class="home-card-discount">(-'+discount+'%)</span>':'')+'</div>';
 }
-function cardRating(p){
- const rating=Number(p?.rating),count=Number(p?.ratingCount);
- if(!Number.isFinite(rating)||rating<=0||!Number.isInteger(count)||count<1)return '';
- return '<div class="home-card-rating" aria-label="'+rating.toFixed(1)+' out of 5 from '+count+' customer ratings"><span class="home-card-rating-pill">'+rating.toFixed(1)+' <span aria-hidden="true">★</span></span><span class="home-card-rating-count">'+count.toLocaleString('en-IN')+' Ratings</span></div>';
+function cardRating(p,homeCard){
+ const display=homeCard?productRating(p):catalogRating(p);
+ if(!display)return '';
+ const {rating,count,counts}=display;
+ const label=counts?'sample ratings':'ratings';
+ return '<div class="home-card-rating'+(homeCard?' home-card-rating--home':'')+'" aria-label="'+rating+' out of 5 from '+count+' '+label+'"><span class="home-card-rating-pill">'+rating+' <span aria-hidden="true">★</span></span><span class="home-card-rating-count">'+ratingCountText(count)+' '+label+'</span></div>';
 }
-function card(p){return '<article class="card"><a href="/product/'+encodeURIComponent(p.handle)+'" data-link><div class="cardimage"><span class="sale-badge">SALE</span>'+img(p.image,p.title)+'</div><h3>'+esc(p.title)+'</h3></a>'+cardPrices(p)+cardRating(p)+'<button type="button" class="cardbutton" data-quick="'+esc(p.handle)+'">Add to cart</button></article>'}
+function card(p,homeCard=false){return '<article class="card"><a href="/product/'+encodeURIComponent(p.handle)+'" data-link><div class="cardimage"><span class="sale-badge">SALE</span>'+img(p.image,p.title)+'</div><h3>'+esc(p.title)+'</h3></a>'+cardPrices(p)+cardRating(p,homeCard)+'<button type="button" class="cardbutton" data-quick="'+esc(p.handle)+'">Add to cart</button></article>'}
 const homeProductOrder={
   'premium-jackets':[
     'landscape-jacquard-padded-jacket-men',
@@ -202,7 +164,7 @@ function categorySection({items,meta}){
   const viewAll=items.length>shown.length
     ? '<a class="view-all" data-link href="'+collectionPath+'" aria-label="View all '+esc(meta.categoryTitle)+' products"><span>VIEW ALL PRODUCTS</span><span class="view-all-arrow" aria-hidden="true">→</span></a>'
     : '';
-  return '<section class="category-section" id="'+id+'"><div class="secthead store-section-heading"><span aria-hidden="true"></span><a class="category-title-link" data-link href="'+collectionPath+'"><h2>'+esc(meta.categoryTitle)+'</h2></a><span aria-hidden="true"></span></div><div class="grid" id="'+gridId+'">'+shown.map(card).join('')+'</div>'+viewAll+'</section>';
+  return '<section class="category-section" id="'+id+'"><div class="secthead store-section-heading"><span aria-hidden="true"></span><a class="category-title-link" data-link href="'+collectionPath+'"><h2>'+esc(meta.categoryTitle)+'</h2></a><span aria-hidden="true"></span></div><div class="grid" id="'+gridId+'">'+shown.map(p=>card(p,true)).join('')+'</div>'+viewAll+'</section>';
 }
 
 function homeBanner(){
@@ -220,7 +182,7 @@ function collectionPage(slug){
   if(!meta)return '<div class="page"><h1>Category not found</h1><a data-link href="/" class="primary">Go Home</a></div>';
   const items=sortHomeProducts(products.filter(p=>p.category===slug),slug);
   if(!items.length)return '<div class="page"><a data-link href="/" class="crumb">← Home</a><h1>'+esc(meta.title)+'</h1><p class="muted">Products are currently unavailable.</p></div>';
-  return '<div class="collection-page"><header class="collection-page-head"><a data-link href="/" class="crumb">← Home</a><span class="eyebrow">'+esc(meta.eyebrow)+'</span><h1>'+esc(meta.title)+'</h1><p>'+esc(meta.description)+'</p><small>'+items.length+' products</small></header><div class="grid collection-grid">'+items.map(card).join('')+'</div></div>';
+  return '<div class="collection-page"><header class="collection-page-head"><a data-link href="/" class="crumb">← Home</a><span class="eyebrow">'+esc(meta.eyebrow)+'</span><h1>'+esc(meta.title)+'</h1><p>'+esc(meta.description)+'</p><small>'+items.length+' products</small></header><div class="grid collection-grid">'+items.map(p=>card(p)).join('')+'</div></div>';
 }
 function colorOptions(p,selected){const colors=p?.colors?.length?p.colors:['Default'];return '<div class="sizeheading">Colour: <b>'+esc(selected||colors[0])+'</b></div><div class="colors">'+colors.map(color=>'<button type="button" data-color="'+esc(color)+'" class="'+(selected===color?'sel':'')+'"><span class="color-swatch" aria-hidden="true"></span>'+esc(color)+'</button>').join('')+'</div>'}
 function sizeOptions(p,selected,color){const opts=p?.sizes?.length?p.sizes:['Free Size'];const ordered=SIZES.some(s=>opts.includes(s))?SIZES:opts;return '<div class="sizeheading">Size: <b>'+esc(selected||'Select a size')+'</b></div><div class="sizes">'+ordered.map(size=>{const enabled=(p.variants||[]).some(v=>v.available!==false&&v.size===size&&(!color||v.color===color));return '<button type="button" data-size="'+esc(size)+'" '+(!enabled?'disabled':'')+' class="'+(selected===size?'sel':'')+'">'+esc(size)+'</button>'}).join('')+'</div>'}
@@ -414,7 +376,7 @@ function recommendationSlider(p){
  const items=others.filter(item=>item.category===p.category)
    .concat(others.filter(item=>item.category!==p.category)).slice(0,10);
  if(!items.length)return '';
- return '<section class="pdp-recs" aria-labelledby="recs-title"><div class="pdp-recs-heading"><h2 id="recs-title">You May Also Like</h2><div><button type="button" data-recs-step="-1" aria-label="Previous products" aria-controls="recs-track">‹</button><button type="button" data-recs-step="1" aria-label="Next products" aria-controls="recs-track">›</button></div></div><div id="recs-track" class="pdp-recs-track" tabindex="0" aria-label="Suggested products">'+items.map(card).join('')+'</div></section>';
+ return '<section class="pdp-recs" aria-labelledby="recs-title"><div class="pdp-recs-heading"><h2 id="recs-title">You May Also Like</h2><div><button type="button" data-recs-step="-1" aria-label="Previous products" aria-controls="recs-track">‹</button><button type="button" data-recs-step="1" aria-label="Next products" aria-controls="recs-track">›</button></div></div><div id="recs-track" class="pdp-recs-track" tabindex="0" aria-label="Suggested products">'+items.map(p=>card(p)).join('')+'</div></section>';
 }
 function detail(p){
  if(!p)return '<div class="page"><h1>Product not found</h1><a href="/" data-link class="primary">Home</a></div>';
@@ -431,7 +393,7 @@ function detail(p){
    '<div class="pdp-media-track">'+orderedGallery.map(({url,index})=>'<button type="button" class="pdp-media-card '+(index===imageIndex?'sel':'')+'" data-image="'+index+'" aria-label="View image '+(index+1)+'"><span class="sale-badge sale-badge-pdp" aria-hidden="true">SALE</span>'+img(url,p.title)+'</button>').join('')+'</div>'+
    '<div class="pdp-thumbs-wrap"><div class="thumbs">'+photos.map((url,i)=>'<button type="button" class="thumb '+(i===imageIndex?'sel':'')+'" data-image="'+i+'" aria-label="View image '+(i+1)+'">'+img(url,p.title)+'</button>').join('')+'</div>'+(photos.length>1?'<button type="button" class="pdp-gallery-next" data-image="'+nextImage+'" aria-label="View next image">›</button>':'')+'</div>'+
   '</section>'+
-  '<div class="pdp-copy"><div class="label">WINTERAURA</div><h1 class="detailtitle">'+esc(p.title)+'</h1><div class="detailprice">'+prices(p,chosen)+'<span class="tax-note">Taxes included. Shipping calculated at checkout.</span></div>'+sizeOptions(p,selectedSize,selectedColor)+colorOptions(p,selectedColor)+quantitySelector(selectedQty)+'<div class="pdp-inline-actions"><button class="secondary" data-add="'+esc(p.handle)+'">Add to cart</button><button class="mainaction" data-buy="'+esc(p.handle)+'">Buy it now</button></div>'+detailBundlePanel()+recommendationSlider(p)+'<section class="productdesc" aria-labelledby="productDetailsTitle"><h2 id="productDetailsTitle">Product details</h2>'+(p.descriptionHtml?safeShopifyHtml(p.descriptionHtml):'<p>'+esc(p.description||'Details available on request.')+'</p>')+'</section></div></div>';
+  '<div class="pdp-copy"><div class="label">WINTERAURA</div><h1 class="detailtitle">'+esc(p.title)+'</h1><div class="detailprice">'+prices(p,chosen)+'<span class="tax-note">Taxes included. Shipping calculated at checkout.</span></div>'+sizeOptions(p,selectedSize,selectedColor)+colorOptions(p,selectedColor)+quantitySelector(selectedQty)+'<div class="pdp-inline-actions"><button class="secondary" data-add="'+esc(p.handle)+'">Add to cart</button><button class="mainaction" data-buy="'+esc(p.handle)+'">Buy it now</button></div>'+detailBundlePanel()+recommendationSlider(p)+'<section class="productdesc" aria-labelledby="productDetailsTitle"><h2 id="productDetailsTitle">Product details</h2>'+(p.descriptionHtml?safeShopifyHtml(p.descriptionHtml):'<p>'+esc(p.description||'Details available on request.')+'</p>')+'</section>'+reviewSection(p)+'</div></div>';
 }
 function add(p,color,size,qty=1){if(!p)return showToast('Product unavailable'),false;color=color||firstColor(p);if(!color)return showToast('Please select a colour'),false;if(!size)return showToast('Please select a size'),false;const v=variantFor(p,color,size);if(!v)return showToast('Colour or size unavailable'),false;qty=Math.max(1,Math.min(10,Number(qty)||1));const c=cart(),key=p.handle+'::'+color+'::'+size;const old=c.find(x=>x.key===key);if(old){if(old.qty+qty>10)return showToast('Maximum 10 per variant'),false;old.qty+=qty}else c.push({key,handle:p.handle,color,size,title:p.title,image:v.image||p.image,qty,price:Number(v.price),compareAtPrice:Number(v.compareAtPrice||0)});saveCart(c);lastAdded=key;showToast('✓ Added to cart');return true}
 function cartPage(){const c=cart();if(!c.length)return '<div class="page"><h1>Your Cart</h1><div class="empty"><h2>Your bag is empty</h2><p>Find something you love.</p><a href="/" data-link class="primary">Shop Products</a></div></div>';const totals=cartTotals(c);return '<div class="page"><h1>Your Cart <small class="muted">('+cartCount()+' items)</small></h1>'+bundleOffer()+c.map((x,i)=>{const priced=totals.lines[i];return '<div class="cartrow"><div class="lineimage">'+img(x.image,x.title)+'</div><div class="linetext"><b>'+esc(x.title)+'</b><div class="muted">Colour: '+esc(x.color||'Default')+' · Size: '+esc(x.size)+'</div><strong>'+money(priced.lineAmount)+'</strong>'+(priced.freeQty?'<span class="line-saving">'+priced.freeQty+' FREE · You save '+money(priced.offerSavings)+'</span>':'')+'<div class="quantity"><button data-qty="'+i+'" data-delta="-1">−</button><span>'+x.qty+'</span><button data-qty="'+i+'" data-delta="1">+</button><button class="remove" data-remove="'+i+'">Remove</button></div></div></div>'}).join('')+'<div class="order-totals"><div class="totalline"><span>Items subtotal</span><span>'+money(totals.subtotal)+'</span></div>'+(totals.offerSavings?'<div class="totalline saving"><span>Bundle offer savings</span><span>−'+money(totals.offerSavings)+'</span></div>':'')+'<div class="totalline strong"><span>Order total</span><span>'+money(totals.total)+'</span></div></div>'+checkoutAssurance()+'</div>'}
