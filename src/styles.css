@@ -531,7 +531,7 @@ body{background:#f1f1f1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
 .cardimage{position:relative;aspect-ratio:4/5;border:0;border-radius:13px 13px 0 0;background:#f3f3f1}
 .category-section .cardimage img,.recommended-grid .cardimage img{object-fit:contain;transform:scale(1.07)}
 .sale-badge{position:absolute;z-index:2;top:10px;left:9px;display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:0 8px;border-radius:7px;background:#d6272c;color:#fff;box-shadow:0 3px 8px #a60f1438;font-size:9px;font-weight:900;line-height:1;letter-spacing:.45px}
-.card h3{min-height:43px;margin:10px 9px 5px;color:#171717;font-size:13px;line-height:1.35;font-weight:800}
+.card h3{min-height:22px;margin:10px 9px 5px;color:#171717;font-size:13px;line-height:1.35;font-weight:800}
 .card .home-card-prices{display:flex;flex-direction:row;align-items:baseline;gap:5px;margin:0 9px 9px;white-space:nowrap;overflow:hidden}
 .card .home-card-current{font-size:12px;font-weight:900;letter-spacing:-.2px}
 .card .home-card-prices del{color:#9a9a9a;font-size:9px}
