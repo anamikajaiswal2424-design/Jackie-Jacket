@@ -39,25 +39,25 @@ function trustStrip(){return '<section class="trust-strip" aria-label="Shopping 
 function deliveryPromise(){return '<div class="delivery-promise"><span aria-hidden="true">✓</span>Free delivery in 2 days</div>'}
 
 const sampleReviewProfiles=[
- {counts:[16,5,2,1,0],reviews:[
+ [
   {stars:5,text:'The knit feels soft, and the fit leaves room for a layer underneath.'},
   {stars:4,text:'Comfortable for everyday wear. The sleeves are a little long for me.'}
- ]},
- {counts:[13,7,3,1,1],reviews:[
+ ],
+ [
   {stars:5,text:'Easy to layer over a T-shirt, and the fabric feels comfortable.'},
   {stars:4,text:'I like the colour and fit. The fabric is lighter than I expected.'}
- ]}
+ ]
 ];
 const reviewLevels=['Very Good','Good','Ok-Ok','Bad','Very Bad'];
-const reviewProfileIndex=(()=>{
+const reviewRefreshIndex=(()=>{
  const key='winteraura-sample-review-profile';
  try{
   const navigation=performance.getEntriesByType('navigation')[0];
-  const previous=sessionStorage.getItem(key);
-  const index=(previous==='1'?1:0)^(navigation?.type==='reload'?1:0);
+  const previous=Number(sessionStorage.getItem(key))||0;
+  const index=(previous+(navigation?.type==='reload'?1:0))%2001;
   sessionStorage.setItem(key,String(index));
   return index;
- }catch{return Math.floor(Math.random()*sampleReviewProfiles.length)}
+ }catch{return Math.floor(Math.random()*2001)}
 })();
 const ratingCountText=count=>count.toLocaleString('en-IN');
 function catalogRating(p){
@@ -71,9 +71,15 @@ function productRating(p){
  if(actual)return actual;
  let hash=0;
  for(const character of p.handle)hash=(hash*31+character.charCodeAt(0))>>>0;
- const {counts,reviews}=sampleReviewProfiles[(hash+reviewProfileIndex)%sampleReviewProfiles.length];
- const count=counts.reduce((sum,value)=>sum+value,0);
+ const productIndex=products.findIndex(item=>item.handle===p.handle);
+ const count=4000+((productIndex+1)*137+reviewRefreshIndex*23)%2001;
+ const score=40+(hash+reviewRefreshIndex)%10;
+ const lowerStarCount=Math.floor(count/200);
+ const fourStarCount=Math.round(count*(50-score)/10)-9*lowerStarCount;
+ const fiveStarCount=count-fourStarCount-3*lowerStarCount;
+ const counts=[fiveStarCount,fourStarCount,lowerStarCount,lowerStarCount,lowerStarCount];
  const rating=(counts.reduce((sum,value,index)=>sum+value*(5-index),0)/count).toFixed(1);
+ const reviews=sampleReviewProfiles[(hash+reviewRefreshIndex)%sampleReviewProfiles.length];
  return {rating,count,counts,reviews};
 }
 function reviewSection(p){
