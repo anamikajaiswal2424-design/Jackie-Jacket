@@ -41,13 +41,21 @@ function deliveryPromise(){return '<div class="delivery-promise"><span aria-hidd
 const sampleReviewProfiles=[
  [
   {stars:5,text:'The knit feels soft, and the fit leaves room for a layer underneath.'},
-  {stars:4,text:'Comfortable for everyday wear. The sleeves are a little long for me.'}
+  {stars:4,text:'Comfortable for everyday wear. The sleeves are a little long for me.'},
+  {stars:5,text:'The colour goes well with my usual winter outfits.'},
+  {stars:4,text:'Easy to wear over a shirt. I prefer a slightly looser fit.'},
+  {stars:5,text:'The finish looks neat and the fabric feels soft.'}
  ],
  [
   {stars:5,text:'Easy to layer over a T-shirt, and the fabric feels comfortable.'},
-  {stars:4,text:'I like the colour and fit. The fabric is lighter than I expected.'}
+  {stars:4,text:'I like the colour and fit. The fabric is lighter than I expected.'},
+  {stars:5,text:'It feels comfortable indoors and layers easily outdoors.'},
+  {stars:4,text:'The shoulders fit well. I would size up for a thicker layer.'},
+  {stars:5,text:'A good everyday layer. The cuffs and seams look tidy.'}
  ]
 ];
+const sampleReviewerNames=['Aarav Sharma','Isha Patel','Rohan Mehta','Diya Rao','Vikram Singh','Neha Joshi','Kabir Shah','Anjali Verma','Aditya Nair','Sana Khan','Karan Das'];
+const sampleReviewVotes=new Map();
 const reviewLevels=['Very Good','Good','Ok-Ok','Bad','Very Bad'];
 const reviewRefreshIndex=(()=>{
  const key='winteraura-sample-review-profile';
@@ -66,11 +74,15 @@ function catalogRating(p){
   return {rating:rating.toFixed(1),count};
  }
 }
+function reviewProductHash(p){
+ let hash=0;
+ for(const character of p.handle)hash=(hash*31+character.charCodeAt(0))>>>0;
+ return hash;
+}
 function productRating(p){
  const actual=catalogRating(p);
  if(actual)return actual;
- let hash=0;
- for(const character of p.handle)hash=(hash*31+character.charCodeAt(0))>>>0;
+ const hash=reviewProductHash(p);
  const productIndex=products.findIndex(item=>item.handle===p.handle);
  const count=4000+((productIndex+1)*137+reviewRefreshIndex*23)%2001;
  const score=40+(hash+reviewRefreshIndex)%10;
@@ -79,11 +91,39 @@ function productRating(p){
  const fiveStarCount=count-fourStarCount-3*lowerStarCount;
  const counts=[fiveStarCount,fourStarCount,lowerStarCount,lowerStarCount,lowerStarCount];
  const rating=(counts.reduce((sum,value,index)=>sum+value*(5-index),0)/count).toFixed(1);
- const reviews=sampleReviewProfiles[(hash+reviewRefreshIndex)%sampleReviewProfiles.length];
- return {rating,count,counts,reviews};
+ return {rating,count,counts};
+}
+function sampleReviewCards(p){
+ const hash=reviewProductHash(p);
+ const profile=sampleReviewProfiles[(hash+reviewRefreshIndex)%sampleReviewProfiles.length];
+ const photos=[...new Set([p.image,...(p.images||[])].filter(Boolean))];
+ return profile.map((review,index)=>{
+  const name=sampleReviewerNames[(hash+reviewRefreshIndex*5+index)%sampleReviewerNames.length];
+  const initials=name.split(' ').map(part=>part[0]).join('');
+  const date=new Date(Date.UTC(2025,11,11-index*2));
+  const dateLabel=date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+  const reviewKey=p.handle+':'+index;
+  const vote=sampleReviewVotes.get(reviewKey);
+  const photo=photos[index%photos.length];
+  return `<article class="product-review-entry" data-sample-review="${esc(reviewKey)}">
+   <header class="product-review-author">
+    <span class="product-review-avatar" aria-hidden="true">${initials}</span>
+    <h3>${name}</h3>
+    <time datetime="${date.toISOString().slice(0,10)}">${dateLabel}</time>
+   </header>
+   <div class="product-review-score"><span class="product-review-stars" aria-label="${review.stars} out of 5">${'★'.repeat(review.stars)}</span> <strong>${reviewLevels[5-review.stars]}</strong></div>
+   <p>${esc(p.title)} · ${esc(review.text)}</p>
+   ${photo?`<figure class="product-review-photo">${img(photo,p.title)}<figcaption>Product photo</figcaption></figure>`:''}
+   <div class="product-review-helpful" role="group" aria-label="Was this sample review helpful?">
+    <span>Helpful?</span>
+    <button type="button" data-review-vote="yes" aria-pressed="${vote==='yes'}">Yes</button>
+    <button type="button" data-review-vote="no" aria-pressed="${vote==='no'}">No</button>
+   </div>
+  </article>`;
+ }).join('');
 }
 function reviewSection(p){
- const {rating,count,counts,reviews}=productRating(p);
+ const {rating,count,counts}=productRating(p);
  return `<section id="reviews" class="exact-reviews" aria-labelledby="reviews-title">
   <h2 id="reviews-title">Ratings &amp; Reviews</h2>
   ${counts?'<p class="product-review-disclosure">Sample ratings and reviews for display</p>':''}
@@ -99,10 +139,8 @@ function reviewSection(p){
      <span class="exact-count">${ratingCountText(value)}</span>
     </div>`).join('')}</div>`:''}
   </div>
-  ${reviews?reviews.map(review=>`<article class="product-review-entry">
-   <h3><span class="product-review-stars" aria-label="${review.stars} out of 5">${'★'.repeat(review.stars)}</span> ${reviewLevels[5-review.stars]}</h3>
-   <p>${esc(review.text)}</p>
-  </article>`).join(''):'<p class="product-review-disclosure">No written reviews available.</p>'}
+  ${!counts?'<p class="product-review-disclosure">Sample reviews for display</p>':''}
+  ${sampleReviewCards(p)}
  </section>`;
 }
 
@@ -507,6 +545,16 @@ document.addEventListener('click',async e=>{
  const cartTrigger=e.target.closest('[data-cart-open]');if(cartTrigger){e.preventDefault();openCartDrawer(cartTrigger);return}
  const a=e.target.closest('a[data-link]');if(a){e.preventDefault();go(a.getAttribute('href'));return}
  const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-review-vote')){
+  const entry=b.closest('[data-sample-review]');
+  const key=entry.dataset.sampleReview, vote=b.dataset.reviewVote;
+  if(sampleReviewVotes.get(key)===vote)sampleReviewVotes.delete(key);
+  else sampleReviewVotes.set(key,vote);
+  entry.querySelectorAll('[data-review-vote]').forEach(button=>{
+   button.setAttribute('aria-pressed',String(button.dataset.reviewVote===sampleReviewVotes.get(key)));
+  });
+  return;
+ }
  if(b.hasAttribute('data-cart-close')){closeCartDrawer();return}
  if(b.hasAttribute('data-close')){dialog.innerHTML='';quickProduct=null;return}
  if(b.hasAttribute('data-retry')){fetchProducts();return}
