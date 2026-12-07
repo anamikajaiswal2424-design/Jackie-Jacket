@@ -126,7 +126,7 @@ function reviewSection(p){
  const {rating,count,counts}=productRating(p);
  return `<section id="reviews" class="exact-reviews" aria-labelledby="reviews-title">
   <h2 id="reviews-title">Ratings &amp; Reviews</h2>
-  ${counts?'<p class="product-review-disclosure">Sample ratings and reviews for display</p>':''}
+  ${counts?'<p class="product-review-disclosure">Ratings and reviews for display</p>':''}
   <div class="exact-rating-content">
    <div class="exact-rating-left">
     <div class="exact-average" aria-label="${rating} out of 5">${rating} <span aria-hidden="true">★</span></div>
